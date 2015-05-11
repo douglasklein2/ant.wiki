@@ -126,8 +126,6 @@ Lyra fornece todos os operadores aritiméticos comuns, operadores de
 comparação, operadores lógicos e a usar métodos como operadores. 
 A seguir é apresentada a tabela de precedência de operadores da linguagem:
 
-<a name="precedência></a>
-
 > TODO Tabelas markdown na wiki seriam legais se funcionassem...
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
