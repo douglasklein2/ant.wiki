@@ -127,17 +127,9 @@ comparação, operadores lógicos e a usar métodos como operadores.
 A seguir é apresentada a tabela de precedência de operadores da linguagem:
 
 <a name="precedência></a>
-nr | precedência (decrescente)                                              | Associatividade
----|-----------------------------------------------------------------------------------------
- 0 | [++, --](#incremento-decremento-pós-fixado) (op. unários pós-fixados)  | N/A
- 1 | !, +, - (op. unários pré-fixados)                                      | N/A
- 2 | *, /, %                                                                | Esquerda
- 3 | +, -                                                                   | Esquerda
- 4 | <, <=, >, >=                                                           | Esquerda
- 5 | is, ==, !=                                                             | Esquerda
- 6 | and                                                                    | Esquerda
- 7 | or                                                                     | Esquerda
- 8 | métodos infixados                                                      | Esquerda
+```ruby
+TODO colocar tabela aqui
+```
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
