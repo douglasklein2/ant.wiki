@@ -128,17 +128,24 @@ A seguir é apresentada a tabela de precedência de operadores da linguagem:
 
 <a name="precedência></a>
 
-Nr | Precedência (decrescente)         | Associatividade
----|-----------------------------------|----------------
-0  | ++, -- (op. unários pós-fixados)  | N/A
-1  | !, +, - (op. unários pré-fixados) | N/A
-2  | *, /, %                           | Esquerda
-3  | +, -                              | Esquerda
-4  | <, <=, >, >=                      | Esquerda
-5  | is, ==, !=                        | Esquerda
-6  | and                               | Esquerda
-7  | or                                | Esquerda
-8  | métodos infixados                 | Esquerda
+<table>
+  <tr>
+    <td>Nr</td>
+    <td>Precedência</td>
+    <td>Associatividade</td>
+  </tr>
+  <tr>
+    <td>0</td>
+    <td>++, -- (op. unários pós-fixados) </td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>!, +, - (op. unários pré-fixados)</td>
+    <td>N/A</td>
+  </tr>
+</table
+
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
