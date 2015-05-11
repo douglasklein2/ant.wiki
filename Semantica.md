@@ -17,28 +17,43 @@
 
 ## Valores e Objetos
 
-Em lyra todo valor é um _objeto_, não existindo tipos primitivos. Valores e 
-objetos, no entanto, são conceitos distintos: Enquanto um objeto possui representação concreta na execução de um programa lyra, valores fornecem os meios pelos quais
-Objetos podem
-ser construídos de duas maneiras:
+Em lyra todo valor é um *objeto*, não existindo tipos primitivos. Valores e 
+objetos, no entanto, são conceitos distintos: Enquanto um objeto possui 
+representação concreta na execução de um programa lyra, valores fornecem 
+os meios pelos quais objetos podem ser acessados e manipulados. Objetos 
+são criados por expressões e opcionalmente associados à uma referência, 
+por exemplo, na forma de uma variável.
+
+Em particular, dois sub-tipos de expressão servem como como 
+<a id="object-expressions">*object expressions*</a>, servindo especialmente 
+para a criação de objetos:
 
 - Através de uma 'aloc_expr' quando o objeto é construído a partir de uma 
-  _classe_.
+  *classe*.
 - Através de um literal. Expressões literais implicitamente criam objetos da 
-  _classe_s correspondente ao tipo do literal.
+  *classe* correspondente ao tipo do literal.
+  
+Além de *object expressions*, objetos podem ser produzidos por qualquer outro 
+tipo de *expressão*, incluindo operadores binários, unários e métodos.
 
-Todo _objeto_ possui uma única classe a partir da qual foi construído na forma 
-de uma _instância_. Tal _classe_ é definida como o _tipo dinâmico_ do objeto, 
-e o objeto é uma _instância_ da classe. O atributo _tipo dinâmico_ de um 
+Independentemente do mecanismo utilizado para criação de objetos, esses 
+mecanismos sempre produzem uma [referência anônima](#referência-anonima), que 
+usando um comando de atribuição pode ser copiada para uma 
+[referência nomeada](#referência-nomeada).
+
+<a id="tipo-dinâmico"></a>
+Todo *objeto* possui uma única classe a partir da qual foi construído na forma 
+de uma _instância_. Tal *classe* é definida como o *tipo dinâmico* do objeto, 
+e o objeto é uma _instância_ da classe. O atributo *tipo dinâmico* de um 
 objeto, no caso geral só pode ser afirmado em tempo de execução, e a linguagem
-não oferece mecanismos  para verificação do _tipo dinâmico_ de um objeto em 
+não oferece mecanismos  para verificação do *tipo dinâmico* de um objeto em 
 tempo de compilação.
 
-Se a _classe_ da qual o _objeto_ é uma instância pertencer à uma hierarquia 
+Se a *classe* da qual o *objeto* é uma instância pertencer à uma hierarquia 
 de classes, o objeto é uma _instância_ de todas as classes que também são 
-_generalizações_ do _tipo dinâmico_ do objeto. No entanto, o _tipo dinâmico_ 
+_generalizações_ do *tipo dinâmico* do objeto. No entanto, o *tipo dinâmico* 
 de um objeto é o apenas o tipo mais especializada capaz de classificar o  
-_objeto_.
+*objeto*.
 
 ### Referências
 Objetos sempre são acessados por meio de referências. Como todo valor em lyra 
@@ -47,8 +62,9 @@ código lyra.
 
 Uma referência pode ser:
 
-- _nomeada_: Possui um nome associado (variáveis, fields)
-- _anônima_: Não possui um nome associado.
+- <a name="referência-nomeada"></a>*nomeada*: Possui um nome associado 
+  (variáveis, fields)
+- <a name="referência-anonima"></a>*anônima*: Não possui um nome associado.
 
 Apenas referências _nomeadas_ podem ter o objeto referenciado alterado. 
 Referências anônimas não podem ter seu objeto referenciado alterado e nunca 
