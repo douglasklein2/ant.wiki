@@ -28,7 +28,7 @@ Em particular, dois sub-tipos de expressão servem como como
 <a name="object-expressions">*object expressions*</a>, servindo especialmente 
 para a criação de objetos:
 
-- Através de uma 'aloc_expr' quando o objeto é construído a partir de uma 
+- Através de uma *aloc_expr* quando o objeto é construído a partir de uma 
   *classe*.
 - Através de um literal. Expressões literais implicitamente criam objetos da 
   *classe* correspondente ao tipo do literal.
@@ -36,12 +36,12 @@ para a criação de objetos:
 Além de *object expressions*, objetos podem ser produzidos por qualquer outro 
 tipo de *expressão*, incluindo operadores binários, unários e métodos.
 
-Independentemente do mecanismo utilizado para criação de objetos, esses 
-mecanismos sempre produzem uma [referência anônima](#referência-anonima), que 
-usando um comando de atribuição pode ser copiada para uma 
+Independentemente do mecanismo utilizado para criação de objetos, o resultado 
+sempre é uma [referência anônima](#referência-anonima) ao novo objeto. Usando 
+um comando de atribuição essa referência pode ser copiada para uma 
 [referência nomeada](#referência-nomeada).
 
-<a name="tipo-dinâmico"></a>
+### Tipo Dinâmico
 Todo *objeto* possui uma única classe a partir da qual foi construído na forma 
 de uma _instância_. Tal *classe* é definida como o *tipo dinâmico* do objeto, 
 e o objeto é uma _instância_ da classe. O atributo *tipo dinâmico* de um 
@@ -57,8 +57,8 @@ de um objeto é o apenas o tipo mais especializada capaz de classificar o
 
 ### Referências
 Objetos sempre são acessados por meio de referências. Como todo valor em lyra 
-é um objeto, referências são o mecanismo pelo qual dados são acessados pelo 
-código lyra.
+é um objeto, referências são o único mecanismo pelo qual dados podem ser 
+acessados pelo código lyra.
 
 Uma referência pode ser:
 
@@ -66,7 +66,6 @@ Uma referência pode ser:
   (variáveis, fields)
 - <a name="referência-anonima"></a>*anônima*: Não possui um nome associado.
 
-Apenas referências _nomeadas_ podem ter o objeto referenciado alterado. 
 Referências anônimas não podem ter seu objeto referenciado alterado e nunca 
 são nulas. Referências anônimas são criadas implícitamente para se referir a 
 objetos produzidos a partir de _expressões_, incluindo _literais_ e retornos 
@@ -74,24 +73,31 @@ de métodos.
 
 Uma referência _nomeada_ é criada na forma de uma _variável_, _argumento_, 
 ou _field_ e se não incializada no momento de sua declaração, recebe como 
-valor incial a referencia nula _null_. Referências nomeadas podem ser 
-alteradas usando o operador de _atribuição_ *=* e podem passar a se referir 
+valor incial a referencia nula _null_. O símbolo usado para identificar a 
+entidade agindo como referência (_variável_, _argumento_, _field_) também 
+pode ser chamado de um *nome*. Referências nomeadas podem ser alteradas 
+usando o comando de _atribuição_ *=* e podem passar a se referir 
 ao mesmo objeto de uma referência _nomeada_ ou _anônima_.
+
+<a name="referencias-copiadas">
+Ambos os tipos de referência apenas podem ser copiados. Não há suporte 
+sintático na linguagem para que seja criada uma referência para uma 
+referência.
 
 #### Passagem de argumentos em métodos
 Como a única maneira de manipular dados em lyra é através de 
 [referências](#referências), a passagem de argumentos durante a chamada de 
-[métodos](#métodos) sempre ocorre por referência e nunca por valor. No 
-entanto, referências sempre são copiadas. Alterações no objeto feitas dentro 
-do método chamado são visíveis após o retorno, já alterações na 
-[referência](#referência), não são.
+[métodos](#métodos) nunca ocorre por valor. No entanto, referências sempre 
+são copiadas. Alterações no objeto feitas dentro do método chamado são 
+visíveis após o retorno, já alterações na [referência](#referência), não são.
 
 Exemplo:
 
 ```ruby
 class A {
     def aquare(x : Int) : Int { 
-        x = x * x; 
+        x = x * x; //alteração na referência
+        //    ^--> Novo objeto Int criado
         return x;
     }
 }
