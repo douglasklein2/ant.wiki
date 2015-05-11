@@ -25,7 +25,7 @@ são criados por expressões e opcionalmente associados à uma referência,
 por exemplo, na forma de uma variável.
 
 Em particular, dois sub-tipos de expressão servem como como 
-<a id="object-expressions">*object expressions*</a>, servindo especialmente 
+<a name="object-expressions">*object expressions*</a>, servindo especialmente 
 para a criação de objetos:
 
 - Através de uma 'aloc_expr' quando o objeto é construído a partir de uma 
@@ -41,7 +41,7 @@ mecanismos sempre produzem uma [referência anônima](#referência-anonima), que
 usando um comando de atribuição pode ser copiada para uma 
 [referência nomeada](#referência-nomeada).
 
-<a id="tipo-dinâmico"></a>
+<a name="tipo-dinâmico"></a>
 Todo *objeto* possui uma única classe a partir da qual foi construído na forma 
 de uma _instância_. Tal *classe* é definida como o *tipo dinâmico* do objeto, 
 e o objeto é uma _instância_ da classe. O atributo *tipo dinâmico* de um 
@@ -78,6 +78,33 @@ valor incial a referencia nula _null_. Referências nomeadas podem ser
 alteradas usando o operador de _atribuição_ *=* e podem passar a se referir 
 ao mesmo objeto de uma referência _nomeada_ ou _anônima_.
 
+#### Passagem de argumentos em métodos
+Como a única maneira de manipular dados em lyra é através de 
+[referências](#referências), a passagem de argumentos durante a chamada de 
+[métodos](#métodos) sempre ocorre por referência e nunca por valor. No 
+entanto, referências sempre são copiadas. Alterações no objeto feitas dentro 
+do método chamado são visíveis após o retorno, já alterações na 
+[referência](#referência), não são.
+
+Exemplo:
+
+```ruby
+class A {
+    def aquare(x : Int) : Int { 
+        x = x * x; 
+        return x;
+    }
+}
+//...
+    Int x = 2;
+    Int y = (new A()).square(x); 
+    //x == 2 && y == 2;
+```
+
+Convenientemente, os [tipos numéricos](#tipos-numéricos) e [String](#string) 
+são definidos como imutáveis, seus métodos e operadores nunca alteram os 
+objetos envolvidos, mas  sim produzem novos objetos.
+
 ### Variáveis
 
 TODO
@@ -110,4 +137,16 @@ TODO
 
 ## Símbolos pré-definidos
 TODO
+
+### Tipos numéricos
+TODO
+
+#### Int
+TODO
+
+### String
+TODO
+
+### Entrada/Saída
+
 
