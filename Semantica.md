@@ -15,7 +15,7 @@
 - [Símbolos predefinidos](#-símbolos-pré-definidos)
 
 
-##  Valores e Objetos
+## <a id="valores-e-objetos"></a> Valores e Objetos
 
 Em lyra todo valor é um _objeto_, não existindo tipos primitivos. Valores e 
 objetos, no entanto, são conceitos distintos: Enquanto um objeto possui representação concreta na execução de um programa lyra, valores fornecem os meios pelos quais
@@ -40,7 +40,7 @@ _generalizações_ do _tipo dinâmico_ do objeto. No entanto, o _tipo dinâmico_
 de um objeto é o apenas o tipo mais especializada capaz de classificar o  
 _objeto_.
 
-###  Referências
+### <a id="#referencias"></a> Referências
 Objetos sempre são acessados por meio de referências. Como todo valor em lyra 
 é um objeto, referências são o mecanismo pelo qual dados são acessados pelo 
 código lyra.
@@ -62,36 +62,36 @@ valor incial a referencia nula _null_. Referências nomeadas podem ser
 alteradas usando o operador de _atribuição_ *=* e podem passar a se referir 
 ao mesmo objeto de uma referência _nomeada_ ou _anônima_.
 
-###  Variáveis
+### <a id="#variaveis"></a> Variáveis
 
 TODO
 
-###  Literais
+### <a id="#literais"></a> Literais
 TODO
 
-## Expressões
+## <a id="#expressoes"></a>Expressões
 TODO
 
-##  Statements
+## <a id="#statements"></a> Statements
 
-##  Classes e Interfaces
+## <a id="#classes"></a> Classes e Interfaces
 TODO
 
-###  Métodos
+### <a id="#metodos"></a> Métodos
 TODO
 
-###  Fields
+### <a id="#fields"></a> Fields
 TODO
 
-###  Visibilidade
+### <a id="#visibilidade"></a> Visibilidade
 TODO
 
-##  Herança
+## <a id="#heranca"></a> Herança
 TODO
 
-## Enums
+## <a id="#enums"></a>Enums
 TODO
 
-##  Símbolos pré-definidos
+## <a id="#simbolos"></a> Símbolos pré-definidos
 TODO
 
