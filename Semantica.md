@@ -1,21 +1,21 @@
 # Semântica da Linguagem Lyra
 
-- [Valores e Objetos](#valores-e-objetos)
-  - [Referências](#referencias)
-  - [Variáveis](#variaveis)
-  - [Literais](#literais)
-- [Expressões](#expressoes)
-- [Statements](#statements)
-- [Classes](#classes)
-  - [Métodos](#metodos)
-  - [Fields](#fields)
-  - [Visibilidade](#visibilidade)
-- [Herança](#heranca)
+- [Valores e Objetos](#-valores-e-objetos)
+  - [Referências](#-referências)
+  - [Variáveis](#-variáveis)
+  - [Literais](#-literais)
+- [Expressões](#expressões)
+- [Statements](#-statements)
+- [Classes](#-classes-e-interfaces)
+  - [Métodos](#-métodos)
+  - [Fields](#-fields)
+  - [Visibilidade](#-visibilidade)
+- [Herança](#-herança)
 - [Enums](#enums)
-- [Símbolos predefinidos](#simbolos)
+- [Símbolos predefinidos](#-símbolos-pré-definidos)
 
 
-## <a id="valores-e-objetos"></a> Valores e Objetos
+##  Valores e Objetos
 
 Em lyra todo valor é um _objeto_, não existindo tipos primitivos. Valores e 
 objetos, no entanto, são conceitos distintos: Enquanto um objeto possui representação concreta na execução de um programa lyra, valores fornecem os meios pelos quais
@@ -40,7 +40,7 @@ _generalizações_ do _tipo dinâmico_ do objeto. No entanto, o _tipo dinâmico_
 de um objeto é o apenas o tipo mais especializada capaz de classificar o  
 _objeto_.
 
-### <a id="#referencias"></a> Referências
+###  Referências
 Objetos sempre são acessados por meio de referências. Como todo valor em lyra 
 é um objeto, referências são o mecanismo pelo qual dados são acessados pelo 
 código lyra.
@@ -62,36 +62,36 @@ valor incial a referencia nula _null_. Referências nomeadas podem ser
 alteradas usando o operador de _atribuição_ *=* e podem passar a se referir 
 ao mesmo objeto de uma referência _nomeada_ ou _anônima_.
 
-### <a id="#variaveis"></a> Variáveis
+###  Variáveis
 
 TODO
 
-### <a id="#literais"></a> Literais
+###  Literais
 TODO
 
-## <a id="#expressoes"></a>Expressões
+## Expressões
 TODO
 
-## <a id="#statements"></a> Statements
+##  Statements
 
-## <a id="#classes"></a> Classes e Interfaces
+##  Classes e Interfaces
 TODO
 
-### <a id="#metodos"></a> Métodos
+###  Métodos
 TODO
 
-### <a id="#fields"></a> Fields
+###  Fields
 TODO
 
-### <a id="#visibilidade"></a> Visibilidade
+###  Visibilidade
 TODO
 
-## <a id="#heranca"></a> Herança
+##  Herança
 TODO
 
-## <a id="#enums"></a>Enums
+## Enums
 TODO
 
-## <a id="#simbolos"></a> Símbolos pré-definidos
+##  Símbolos pré-definidos
 TODO
 
