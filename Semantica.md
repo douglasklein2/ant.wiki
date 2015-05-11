@@ -128,24 +128,7 @@ A seguir é apresentada a tabela de precedência de operadores da linguagem:
 
 <a name="precedência></a>
 
-<table>
-  <tr>
-    <td>Nr</td>
-    <td>Precedência</td>
-    <td>Associatividade</td>
-  </tr>
-  <tr>
-    <td>0</td>
-    <td>++, -- (op. unários pós-fixados) </td>
-    <td>N/A</td>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td>!, +, - (op. unários pré-fixados)</td>
-    <td>N/A</td>
-  </tr>
-</table
-
+> TODO Tabelas markdown na wiki seriam legais se funcionassem...
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
