@@ -124,8 +124,9 @@ TODO
 
 ### Operadores
 Lyra fornece todos os operadores aritiméticos comuns, operadores de 
-comparação, operadores lógicos e a usar métodos como operadores. 
-A seguir é apresentada a tabela de precedência de operadores da linguagem:
+comparação, operadores lógicos e a possibilidade de usar métodos como 
+operadores.  A seguir é apresentada a tabela de precedência de operadores 
+da linguagem:
 
 nr | precedência (decrescente)                                              | Associatividade
 ---|------------------------------------------------------------------------|----------------
