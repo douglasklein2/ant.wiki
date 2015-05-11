@@ -103,7 +103,7 @@ class A {
 }
 //...
     Int x = 2;
-    Int y = (new A()).square(x); 
+    Int y = (new A()).square(x);
     //x == 2 && y == 2;
 ```
 
@@ -119,7 +119,63 @@ TODO
 TODO
 
 ## Expressões
-TODO
+
+
+### Operadores
+Lyra fornece todos os operadores aritiméticos comuns, operadores de 
+comparação, operadores lógicos e a usar métodos como operadores. 
+A seguir é apresentada a tabela de precedência de operadores da linguagem:
+
+<a name="precedência></a>
+nr | precedência (decrescente)                                              | Associatividade
+---|-----------------------------------------------------------------------------------------
+ 0 | [++, --](#incremento-decremento-pós-fixado) (op. unários pós-fixados)  | N/A
+ 1 | !, +, - (op. unários pré-fixados)                                      | N/A
+ 2 | *, /, %                                                                | Esquerda
+ 3 | +, -                                                                   | Esquerda
+ 4 | <, <=, >, >=                                                           | Esquerda
+ 5 | is, ==, !=                                                             | Esquerda
+ 6 | and                                                                    | Esquerda
+ 7 | or                                                                     | Esquerda
+ 8 | métodos infixados                                                      | Esquerda
+
+As subseções subsequentes descrevem a semântica de cada um dos operadores 
+built-in, de acordo com os tipos built-in da linguagem aos quais os 
+operadores se aplicam.
+
+Tipos definidos pelo usuário podem sobreescrever esses métodos e implementar 
+semânticas não necessáriamente alinhadas com a descrita nessa especificação.
+ 
+#### Incremento-Decremento pós-fixado
+
+- Método para *override*:
+  - Incremento: `def infix __inc() : T`
+- Tipos built-in aplicáveis:
+  - [Int](#int), [Float](#float)
+
+##### Semântica
+Esses operadores são um caso especial e o compilador os trata como 
+equivalentes ao seguinte código:
+```ruby
+x = x.__inc(); //equivalente a x++
+x = x.__dec(); //equivalnete a x--;
+```
+
+Ou seja, ao realizar uma operação de incremento ou decremento, um novo objeto 
+é construído representando o resultado da operação, e esse novo objeto é 
+atribuído à referência usada na *expressão*. O resultado da expressão é uma 
+nova [referência anônima](#referência-anônima) ao objeto criado pela 
+implementação da operação, antes do retorno dessa referência, a referência ao 
+qual o operador foi aplicada já foi atualizado com uma cópia da nova 
+referência.
+
+Essa semântica é aplicável não apenas aos tipos built-in, mas também a 
+qualquer tipo definido por usuário que venha a implementar os operadores 
+adequados.
+
+Esses oepradores são a única situação, além do comando de atribuição onde 
+referências são manipuladas. Esse comportamento ocorre para garantir 
+consistência da linguagem e comportamento intuítivo.
 
 ## Statements
 
