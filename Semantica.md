@@ -17,14 +17,15 @@
 
 ## Valores e Objetos
 
-Em lyra todo valor é um *objeto*, não existindo tipos primitivos. Valores e 
-objetos, no entanto, são conceitos distintos: Enquanto um objeto possui 
-representação concreta na execução de um programa lyra, valores fornecem 
-os meios pelos quais objetos podem ser acessados e manipulados. Objetos 
-são criados por expressões e opcionalmente associados à uma referência, 
-por exemplo, na forma de uma variável.
+Em lyra todo valor é um *objeto*, não existindo tipos primitivos. 
+Objetos, no entanto não são acessados diretamente em lyra. Enquanto um 
+objeto possui representação concreta na execução de um programa lyra, 
+referências fornecem  os meios pelos quais objetos podem ser acessados 
+e manipulados. Objetos são criados por expressões e opcionalmente 
+associados à uma [referência nomeada](#referência-nomeada), por 
+exemplo, na forma de uma variável.
 
-Em particular, dois sub-tipos de expressão servem como como 
+Em particular, dois sub-tipos de expressão podem ser classificadas como 
 <a name="object-expressions">*object expressions*</a>, servindo especialmente 
 para a criação de objetos:
 
