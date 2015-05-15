@@ -126,21 +126,18 @@ de um objeto é o apenas o tipo mais especializada capaz de classificar o
 ### Tipo estático
 > TODO definir tipo estático, lembrar eliminação de operadores
 
-Sintaxe                   |  Atributo Semântico type
---------------------------|--------------------------
-`factor -> NUMBER`        | `factor.type = Number`
-`factor -> STRING`        | `factor.type = String`
-`factor -> NULL`          | `factor.type = Object`
-`factor -> lvalue`        | `TODO`
-`factor -> aloc_expr`     | `factor.type = aloc_expr.type`
-`factor -> BOOLEAN_VALUE` | `factor.type = Bool`
-`aloc_expr -> 'new' IDENT '(' args ')'  | `aloc_expr.type = lookup(IDENT(0)).type`
+Sintaxe                                      |  Atributo Semântico type
+---------------------------------------------|--------------------------
+`factor -> NUMBER`                           | `factor.type = Number`
+`factor -> STRING`                           | `factor.type = String`
+`factor -> NULL`                             | `factor.type = Object`
+`factor -> lvalue`                           | `TODO`
+`factor -> aloc_expr`                        | `factor.type = aloc_expr.type`
+`factor -> BOOLEAN_VALUE`                    | `factor.type = Bool`
+`aloc_expr -> 'new' IDENT '(' args ')'       | `aloc_expr.type = lookup(IDENT(0)).type`
 `aloc_expr -> 'new' IDENT ( '[' expr ']' )+  | `aloc_expr.type = lookup(IDENT(0)).type`
-`callOp -> IDENT . IDENT ('(' args ')')?` | callOp.type = lookup(IDENT(1)).returnType`
-`expr -> IDENT '=' expr`  | `expr.type = lookup(IDENT(0)).type` 
- 
-  
-
+`callOp -> IDENT . IDENT ('(' args ')')?`    | callOp.type = lookup(IDENT(1)).returnType`
+`expr -> IDENT '=' expr`                     | `expr.type = lookup(IDENT(0)).type` 
 
 ### Referências
 Lyra não permite que objetos sejam acessados direta e explícitamente, ao invés 
