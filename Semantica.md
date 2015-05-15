@@ -427,7 +427,7 @@ consistência da linguagem e comportamento intuítivo.
   - [Number](#number)
 - Sintaxe:
   - `unaryExpr -> ! unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__not");`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__not");`
 
 ##### Semântica
 Negação lógica para [Bool](#bool), ou teste de igualdade com zero para 
@@ -454,7 +454,7 @@ class Number {
 - Método de `T`: `def infix __positive : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `unaryExpr -> + unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__positive");`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__positive");`
 
 ##### Semântica
 Multiplica o número por (+1), sendo a operação complementar ao 
@@ -475,7 +475,7 @@ class Number {
 - Método de `T`: `def infix __negative : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `unaryExpr -> - unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__negative");`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__negative");`
 
 ##### Semântica
 Mutiplica o número por (-1), efetivamente invertendo o sinal do número. 
