@@ -326,7 +326,8 @@ nr | precedência (decrescente)                                                 
  6 | [is](#is), [==](#igualdade), [!=](#diferença)                                   | Esquerda
  7 | [and](#and)                                                                     | Esquerda
  8 | [or](#or)                                                                       | Esquerda
- 9 | métodos infixados                                                               | Esquerda
+ 9 | [=](#atribuição)                                                                | Direita
+10 | métodos infixados                                                               | Esquerda
 
 Em lyra, todos os operadores são implementados através de métodos. O 
 compilador, ao processar uma expressão, converte a expressão com operadores em 
@@ -337,6 +338,23 @@ será convertida em uma única chamada de método, cujos argumentos podem ser
 o resultado de outras chamadas de métodos e assim recursivamente. O resultado 
 da expressão é o resultado da chamada de método resultante da reescrita 
 realizada pelo compilador.
+
+O algoritmo de conversão de expressões com operadores em expressões de 
+chamadas de métodos é razoávelmente simples, e é formalizado na forma de 
+uma gramática de atributos. O atributo que define a expressão lyra 
+equivalente à expressão com operadores é chamado `mexpr` (de method 
+expression) e a definição de como esse atributo é sintetizado é fornecida na 
+documentação de cada um dos operadores.
+
+> Na definição dos atributos, `lyra()` é uma função que recebe uma string e 
+> produz uma representação equivalente ao que seria produzido caso a string 
+> fosse processada pelo compilador lyra no contexto dentro do código lyra 
+> onde o atributo está sendo computado. A linguagem usada para definir os 
+> atributos é uma pseudo-linguagem.
+
+Os operadores [=](#atribuição) e [.](#acesso-a-membro) não são convertidos 
+pelo atributo mexpr. Tais operadores não são implementados diretamente pelo 
+compilador e não podem ser sobreescritos pelo código lyra.
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
@@ -352,7 +370,19 @@ semânticas não necessáriamente alinhadas com a descrita nessa especificação
 - Tipos built-in aplicáveis:
   - [Number](#number)
 - Sintaxe:
-  - `unaryExpr2 -> factor (++ | ii)`
+  - `unaryExpr2 -> factor (++ | --)`
+- Atributos: 
+```ruby
+unaryExpr2 -> factor ++ ;
+unaryExpr2.mexpr = factor(0).name == null 
+    ? lyra(factor(0) + ".__inc()") 
+    : lyra(factor(0).name + "=" + factor(0).name + ".__inc()");
+
+unaryExpr2 -> factor -- ;
+unaryExpr2.mexpr = factor(0).name == null 
+    ? lyra(factor(0) + ".__dec()") 
+    : lyra(factor(0).name + "=" + factor(0).name + ".__dec()");
+```
 
 ##### Semântica
 Para derivados de [Number](#number), `__inc` retorna um novo objeto cujo valor 
@@ -397,6 +427,7 @@ consistência da linguagem e comportamento intuítivo.
   - [Number](#number)
 - Sintaxe:
   - `unaryExpr -> ! unaryExpr2`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__not");`
 
 ##### Semântica
 Negação lógica para [Bool](#bool), ou teste de igualdade com zero para 
@@ -423,6 +454,7 @@ class Number {
 - Método de `T`: `def infix __positive : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `unaryExpr -> + unaryExpr2`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__positive");`
 
 ##### Semântica
 Multiplica o número por (+1), sendo a operação complementar ao 
@@ -443,6 +475,7 @@ class Number {
 - Método de `T`: `def infix __negative : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `unaryExpr -> - unaryExpr2`
+- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2 + ".__negative");`
 
 ##### Semântica
 Mutiplica o número por (-1), efetivamente invertendo o sinal do número. 
@@ -463,6 +496,7 @@ class Number {
 - Método de `T`: `def infix __multiplied(rhs: T) : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `expr -> expr * expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__multiplied(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
 Produz um novo Number tal que o valor númerico representado por esse 
@@ -474,6 +508,7 @@ representado por `rhs`.
 - Método de `T`: `def infix __divided(rhs: T) : T`
 - Tipos built-in aplicáveis: [Number](#number)
 - Sintaxe: `expr -> expr / expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__divided(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
 Produz um novo Number tal que o valor númerico representado por esse 
@@ -483,9 +518,10 @@ representado por `rhs`.
 
 
 #### Módulo
-- Método de `T`: `def infix __divided(rhs: U) : T`
+- Método de `T`: `def infix __remainder(rhs: U) : T`
 - Tipos built-in aplicáveis: `T` = [Number](#number), `U` = [Int](#int)
 - Sintaxe: `expr -> expr % expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__remainder(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
 Produz um novo Number tal que o valor númerico representado por esse 
@@ -503,6 +539,7 @@ uma instância de [Int](#int).
 - Método de `T`: `def infix __added(rhs: T) : T`
 - Tipos built-in aplicáveis: `T` = [Number](#number)
 - Sintaxe: `expr -> expr + expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__added(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
 Produz um novo Number tal que o valor númerico representado por esse 
@@ -514,6 +551,7 @@ objeto cujo método é invocado com o valor numérico representado por `rhs`.
 - Método de `T`: `def infix __subtracted(rhs: T) : T`
 - Tipos built-in aplicáveis: `T` = [Number](#number)
 - Sintaxe: `expr -> expr - expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__subtracted(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
 Produz um novo Number tal que o valor númerico representado por esse 
@@ -527,6 +565,7 @@ objeto cujo método é invocado pelo valor numérico representado por `rhs`.
   - `T` = [Number](#number)
   - `T` = [String](#string)
 - Sintaxe: `expr -> expr < expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__less(" + expr(1) + ")");`
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
@@ -544,6 +583,7 @@ lexicograficamente **antes** da `String` representada por `rhs`.
   - `T` = [Number](#number)
   - `T` = [String](#string)
 - Sintaxe: `expr -> expr <= expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__lessorequal(" + expr(1) + ")");`
 
 
 ##### Semântica para Number
@@ -561,6 +601,7 @@ deve ser ordenada lexicograficamente **antes** da `String` representada por
   - `T` = [Number](#number)
   - `T` = [String](#string)
 - Sintaxe: `expr -> expr >= expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__greaterorequal(" + expr(1) + ")");`
 
 
 ##### Semântica para Number
@@ -579,6 +620,7 @@ deve ser ordenada lexicograficamente **depois** da `String` representada por
   - `T` = [Number](#number)
   - `T` = [String](#string)
 - Sintaxe: `expr -> expr > expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__greater(" + expr(1) + ")");`
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
@@ -595,6 +637,7 @@ lexicograficamente **depois** da `String` representada por `rhs`.
   - Proíbido sobreescrever
 - Tipos built-in aplicáveis: Descendentes de [Object](#object)
 - Sintaxe: `expr -> expr is IDENT`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__is(" + expr(1) + ")");`
 
 ##### Semântica 
 Retorna true se, e somente se, o objeto para o qual o método `__is` é invocado
@@ -607,6 +650,7 @@ referênciado por `rhs`.
 - Método de `T`: `def infix __equals(rhs: Class) : Bool`
 - Tipos built-in aplicáveis: Descendentes de [Object](#object)
 - Sintaxe: `expr -> expr == expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__equals(" + expr(1) + ")");`
 
 ##### Semântica 
 Retorna true se, e somente se, os dois objetos são iguais. [Number](#number) 
@@ -621,20 +665,22 @@ a mesma instância serão considerados iguais.
 - Método de `T`: `def infix __notequals(rhs: Class) : Bool`
 - Tipos built-in aplicáveis: Descendentes de [Object](#object)
 - Sintaxe: `expr -> expr != expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__notequals(" + expr(1) + ")");`
 
 ##### Semântica 
 Equivalente a `!__equals(rhs)`, veja [Object](#object).
 
 
 #### And
-- Método de `T`: `def infix __and(rhs: Class) : Bool`
+- Método de `T`: `def infix and(rhs: Class) : Bool`
 - Tipos built-in aplicáveis: [Bool](#bool)
 - Sintaxe: `expr -> expr and expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".and(" + expr(1) + ")");`
 
 ##### Semântica para Bool
 ```ruby
 class Bool {
-    def infix __and(rhs: Bool) : Bool {
+    def infix and(rhs: Bool) : Bool {
         if (this == true) {
             if (rhs == true) {
                 return true;
@@ -647,15 +693,16 @@ class Bool {
 
 
 #### Or
-- Método de `T`: `def infix __or(rhs: Class) : Bool`
+- Método de `T`: `def infix or(rhs: Class) : Bool`
 - Tipos built-in aplicáveis: [Bool](#bool)
 - Sintaxe: `expr -> expr and expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".or(" + expr(1) + ")");`
 
 
 ##### Semântica para Bool
 ```ruby
 class Bool {
-    def infix __or(rhs : Bool) : Bool {
+    def infix or(rhs : Bool) : Bool {
         if (this == true) {
             return true;
         }
