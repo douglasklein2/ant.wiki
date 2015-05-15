@@ -1,10 +1,41 @@
 ﻿# Semântica da Linguagem Lyra
 
+- [Conceitos básicos](#conceitos-básicos)
+  - [Identificador](#identificador)
+  - [Símbolo](#símbolo)
 - [Valores e Objetos](#valores-e-objetos)
+  - [Tipo dinâmico](#tipo-dinâmico)
   - [Referências](#referências)
+    - [Tempo de vida de referências Anônimas](#tempo-de-vida-de-referências-anônimas)
+    - [Tempo de vida de referências Nomeadas](#tempo-de-vida-de-referências-nomeadas)
+      - [Tempo de vida de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)
+      - [Tempo de vida de Fields](#tempo-de-vida-de-fields)
+    - [Passagem de argumentos em métodos](#passagem-de-argumentos-em-métodos)  
   - [Variáveis](#variáveis)
   - [Literais](#literais)
 - [Expressões](#expressões)
+  - [Expressões elementares](#expressões-elementares)
+  - [Chamadas de método](#chamadas-de-método)
+  - [Operadores](#operadores)
+    - [Incremento-Decremento pós-fixado](#incremento-decremento-pós-fixado)
+    - [Negação](#negação)  
+    - [Positividade](#positividade)
+    - [Negatividade](#negatividade)
+    - [Multiplicação](#multiplicação)
+    - [Divisão](#divisão)
+    - [Módulo](#módulo)
+    - [Adição](#adição)
+    - [Subtração](#subtração)
+    - [Menor](#menor)
+    - [Menor ou Igual](#menor-ou-igual)
+    - [Maior ou Igual](#maior-ou-igual)
+    - [Maior](#maior)
+    - [Is](#is)
+    - [Igualdade](#igualdade)
+    - [Diferença](#diferença)
+    - [And](#and)
+    - [Or](#or)
+    - [Métodos infixados](#métodos-infixados)
 - [Statements](#statements)
 - [Classes](#classes-e-interfaces)
   - [Métodos](#métodos)
@@ -13,7 +44,43 @@
 - [Herança](#herança)
 - [Enums](#enums)
 - [Símbolos predefinidos](#símbolos-pré-definidos)
+  - [Object](#object)
+  - [null](#null)
+  - [Number](#number)
+  - [Bool](#bool)
+    - [true](#true)
+    - [false](#false)
+  - [String](#string)
+  - [Class](#class)
+- [Entrada/Saída](#entrada-saída)
 
+
+## Conceitos básicos
+
+### Identificador
+Nome atribuído à um [símbolo](#símbolo). Identificadores são usados para 
+se representar simbólicamente.
+
+O identificador identifica o símbolo dentro do [escopo](#escopo) desse 
+símbolo. Consulte a definição do tipo do símbolo referênciado para obter 
+as regras semânticas relativas ao escopo e a visibilidade do símbolo. 
+
+### Símbolo
+Entidade representada por um [identificador](#identificador). Símbolos 
+são criados para representar:
+
+- [classes](#classes),;
+- [referências](#referências-nomeadas);
+  - [variáveis](#variáveis); 
+  - [argumentos](#argumentos);
+- [métodos](#métodos).
+
+Símbolos sempre residem em um [escopo](#escopo) e são visíveis dentro desse 
+escopo, isto é, [identificadores](#identificador) usados dentro do mesmo 
+escopo que o símbolo se referem ao símbolo. Alguns símbolos, como 
+[métodos](#métodos) definem regras semânticas adicionais que permitem seu 
+acesso em escopos relacionados diretamente ou indiretamente com o escopo 
+onde foram definidos.
 
 ## Valores e Objetos
 
@@ -185,9 +252,7 @@ def f() {
 
 
 ##### Tempo de vida de Fields
-
-
-
+> TODO
 
 #### Passagem de argumentos em métodos
 Como a única maneira de manipular dados em lyra é através de 
@@ -223,9 +288,25 @@ objetos envolvidos, mas  sim produzem novos objetos.
 > TODO
 
 ## Expressões
-Uma expressão 
 
+Uma expresão pode ser obtida através de uma única referência à um objeto, ou 
+através de operações que envolvam referências a objetos e produzam outra 
+referência.
 
+### Expressões elementares
+Expressões elementares são expressões que envolvem apenas um objeto de origem 
+(na forma de uma [referência](#referências)) e produzem como resultado uma 
+referência à esse mesmo objeto.
+
+- [Variáveis](#variáveis): Uma expressão composta de um 
+  [identificador](#identificador) que se refere à uma [variável](#variáveis) 
+  produz como resultado uma referência que é a cópia da referência nomeada 
+  pela variável no momento em que a expressão for avaliada;
+- [Literais](#literais): Um literal define uma expressão, que quando avaliada 
+  causará a criação de um objeto conforme definido pelo literal. O resultado 
+  de uma expressão literal é uma referência à esse objeto criado.
+
+### Chamadas de método
 > TODO
 
 ### Operadores
@@ -234,17 +315,28 @@ comparação, operadores lógicos e a possibilidade de usar métodos como
 operadores.  A seguir é apresentada a tabela de precedência de operadores 
 da linguagem:
 
-nr | precedência (decrescente)                                              | Associatividade
----|------------------------------------------------------------------------|----------------
- 0 | [++, --](#incremento-decremento-pós-fixado) (unários pós-fixados)      | N/A
- 1 | !, +, - (op. unários pré-fixados)                                      | N/A
- 2 | *, /, %                                                                | Esquerda
- 3 | +, -                                                                   | Esquerda
- 4 | <, <=, >, >=                                                           | Esquerda
- 5 | is, ==, !=                                                             | Esquerda
- 6 | and                                                                    | Esquerda
- 7 | or                                                                     | Esquerda
- 8 | métodos infixados                                                      | Esquerda
+nr | precedência (decrescente)                                                       | Associatividade
+---|---------------------------------------------------------------------------------|----------------
+ 0 | . (acesso a membro)                                                             | N/A
+ 1 | [++, --](#incremento-decremento-pós-fixado) (unários pós-fixados)               | N/A
+ 2 | [!](#negação), [+](#positividade), [-](#negatividade) (op. unários pré-fixados) | N/A
+ 3 | [*](#multiplicação), [/](#divisão), [%](#módulo)                                | Esquerda
+ 4 | [+](#adição), [-](#subtração)                                                   | Esquerda
+ 5 | [<](#menor), [<=](#menor-ou-igual), [>=](#maior-ou-igual), [>](#maior)          | Esquerda
+ 6 | [is](#is), [==](#igualdade), [!=](#diferença)                                   | Esquerda
+ 7 | [and](#and)                                                                     | Esquerda
+ 8 | [or](#or)                                                                       | Esquerda
+ 9 | métodos infixados                                                               | Esquerda
+
+Em lyra, todos os operadores são implementados através de métodos. O 
+compilador, ao processar uma expressão, converte a expressão com operadores em 
+uma expressão equivalente que consiste únicamente de 
+[expressões elementares](#expressões-elementares) compostas por 
+[chamadas de método](#chamadas-de-método). Uma expressão de operadores sempre 
+será convertida em uma única chamada de método, cujos argumentos podem ser 
+o resultado de outras chamadas de métodos e assim recursivamente. O resultado 
+da expressão é o resultado da chamada de método resultante da reescrita 
+realizada pelo compilador.
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
@@ -254,14 +346,21 @@ Tipos definidos pelo usuário podem sobreescrever esses métodos e implementar
 semânticas não necessáriamente alinhadas com a descrita nessa especificação.
  
 #### Incremento-Decremento pós-fixado
-
-- Método para *override*:
+- Métodos de `T`:
   - Incremento: `def infix __inc() : T`
   - Decremento: `def infix __dec() : T`
 - Tipos built-in aplicáveis:
-  - [Int](#int), [Float](#float)
+  - [Number](#number)
+- Sintaxe:
+  - `unaryExpr2 -> factor (++ | ii)`
 
 ##### Semântica
+Para derivados de [Number](#number), `__inc` retorna um novo objeto cujo valor 
+representado é o valor do objeto original, acrescido de uma unidade.
+
+Para derivados de [Number](#number), `__dec` retorna um novo objeto cujo valor 
+representado é o valor do objeto original, decrescido de uma unidade.
+
 Esses operadores são um caso especial e o compilador os trata como 
 equivalentes ao seguinte código:
 ```ruby
@@ -277,9 +376,10 @@ implementação da operação, antes do retorno dessa referência, a referência
 qual o operador foi aplicada já foi atualizado com uma cópia da nova 
 referência.
 
-Essa semântica é aplicável não apenas aos tipos built-in, mas também a 
-qualquer tipo definido por usuário que venha a implementar os métodos 
-adequados.
+Embora a implementação dos métodos `__inc()` e `__dec()` possa ser 
+redefinida pelo usuário com uma semântica descrita, o efeito colateral 
+de redefinição da referência envolvida na operação não pode ser 
+removido ou alterado.
 
 Esses operadores são a única situação, além do comando de atribuição onde 
 referências são alteradas. Esse comportamento ocorre para garantir 
@@ -289,6 +389,284 @@ consistência da linguagem e comportamento intuítivo.
 > não seriam mais imutáveis, e precisariamos de dois tipos de passagem de 
 > parametros definição de ++/-- como açucar sintático resolve esse problema
 > com menos esforço.
+
+#### Negação
+- Método de `T`: `def infix __not : T`
+- Tipos built-in aplicáveis:
+  - [Bool](#bool)
+  - [Number](#number)
+- Sintaxe:
+  - `unaryExpr -> ! unaryExpr2`
+
+##### Semântica
+Negação lógica para [Bool](#bool), ou teste de igualdade com zero para 
+[Number](#number).
+
+```ruby
+class Bool {
+    //...
+    def infix __not : Bool {
+        return this == false;
+    }
+    //...
+}
+class Number {
+    //...
+    def infix __not : Bool {
+        return this == 0;
+    }
+    //...
+}
+```
+
+#### Positividade
+- Método de `T`: `def infix __positive : T`
+- Tipos built-in aplicáveis: [Number](#number)
+- Sintaxe: `unaryExpr -> + unaryExpr2`
+
+##### Semântica
+Multiplica o número por (+1), sendo a operação complementar ao 
+[- unário](#negatividade). Esse operador é inútil por padrão, uma classe de 
+usuário pode implementar uma semântica útil.
+
+```ruby
+class Number {
+    //...
+    def infix __positive: Number {
+        Number n = new Number(this);
+        return n;
+    }
+    //...
+```
+
+#### Negatividade
+- Método de `T`: `def infix __negative : T`
+- Tipos built-in aplicáveis: [Number](#number)
+- Sintaxe: `unaryExpr -> - unaryExpr2`
+
+##### Semântica
+Mutiplica o número por (-1), efetivamente invertendo o sinal do número. 
+Literais negativos não fazem menção a esse método, pois já são léxicamente 
+interpretados como números negativos.
+
+```ruby
+class Number {
+    //...
+    def infix __negative : Number {
+        return this * -1;
+    }
+    //...
+}
+```
+
+#### Multiplicação
+- Método de `T`: `def infix __multiplied(rhs: T) : T`
+- Tipos built-in aplicáveis: [Number](#number)
+- Sintaxe: `expr -> expr * expr`
+
+##### Semântica para tipos built-in
+Produz um novo Number tal que o valor númerico representado por esse 
+número seja o correspondente à multiplicação do valor númerico 
+representado pelo objeto cujo método é invocado pelo valor numérico 
+representado por `rhs`.
+
+#### Divisão
+- Método de `T`: `def infix __divided(rhs: T) : T`
+- Tipos built-in aplicáveis: [Number](#number)
+- Sintaxe: `expr -> expr / expr`
+
+##### Semântica para tipos built-in
+Produz um novo Number tal que o valor númerico representado por esse 
+número seja o correspondente à divisão do valor númerico 
+representado pelo objeto cujo método é invocado pelo valor numérico 
+representado por `rhs`.
+
+
+#### Módulo
+- Método de `T`: `def infix __divided(rhs: U) : T`
+- Tipos built-in aplicáveis: `T` = [Number](#number), `U` = [Int](#int)
+- Sintaxe: `expr -> expr % expr`
+
+##### Semântica para tipos built-in
+Produz um novo Number tal que o valor númerico representado por esse 
+número seja o correspondente ao resto da divisão inteira do valor númerico 
+representado pelo objeto cujo método é invocado pelo valor numérico 
+representado por `rhs`.
+
+Embora a assinatura do método esteja localizada em [Number](#number) 
+e especifique como retorno, [Number](#number), se o objeto cujo método 
+for invocado for uma instância de [Int](#int), o resultado também será 
+uma instância de [Int](#int).
+
+
+#### Adição
+- Método de `T`: `def infix __added(rhs: T) : T`
+- Tipos built-in aplicáveis: `T` = [Number](#number)
+- Sintaxe: `expr -> expr + expr`
+
+##### Semântica para tipos built-in
+Produz um novo Number tal que o valor númerico representado por esse 
+número seja o correspondente à soma do valor númerico representado pelo 
+objeto cujo método é invocado com o valor numérico representado por `rhs`.
+
+
+#### Subtração
+- Método de `T`: `def infix __subtracted(rhs: T) : T`
+- Tipos built-in aplicáveis: `T` = [Number](#number)
+- Sintaxe: `expr -> expr - expr`
+
+##### Semântica para tipos built-in
+Produz um novo Number tal que o valor númerico representado por esse 
+número seja o correspondente à subtração do valor númerico representado pelo 
+objeto cujo método é invocado pelo valor numérico representado por `rhs`.
+
+
+#### Menor
+- Método de `T`: `def infix __less(rhs: T) : Bool`
+- Tipos built-in aplicáveis: 
+  - `T` = [Number](#number)
+  - `T` = [String](#string)
+- Sintaxe: `expr -> expr < expr`
+
+##### Semântica para Number
+Retorna `true` se e somente se o valor representado pelo objeto cujo método 
+é invoca for **menor e diferente** que o valor numérico represetado por `rhs`.
+
+##### Semântica para String
+Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
+é diferente da string representada por `rhs` e deve ser ordenada 
+lexicograficamente **antes** da `String` representada por `rhs`.
+
+
+#### Menor ou Igual
+- Método de `T`: `def infix __lessorequal(rhs: T) : Bool`
+- Tipos built-in aplicáveis: 
+  - `T` = [Number](#number)
+  - `T` = [String](#string)
+- Sintaxe: `expr -> expr <= expr`
+
+
+##### Semântica para Number
+Retorna `true` se e somente se o valor representado pelo objeto cujo método 
+é invoca for **menor ou igual** que o valor numérico represetado por `rhs`.
+
+##### Semântica para String
+Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
+deve ser ordenada lexicograficamente **antes** da `String` representada por 
+`rhs`, ou é **igual** à string representada por `rhs`.
+
+#### Maior ou Igual
+- Método de `T`: `def infix __greaterorequal(rhs: T) : Bool`
+- Tipos built-in aplicáveis: 
+  - `T` = [Number](#number)
+  - `T` = [String](#string)
+- Sintaxe: `expr -> expr >= expr`
+
+
+##### Semântica para Number
+Retorna `true` se e somente se o valor representado pelo objeto cujo método 
+é invoca for **mario ou igual** que o valor numérico represetado por `rhs`.
+
+##### Semântica para String
+Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
+deve ser ordenada lexicograficamente **depois** da `String` representada por 
+`rhs`, ou é **igual** à string representada por `rhs`.
+
+
+#### Maior
+- Método de `T`: `def infix __greater(rhs: T) : Bool`
+- Tipos built-in aplicáveis: 
+  - `T` = [Number](#number)
+  - `T` = [String](#string)
+- Sintaxe: `expr -> expr > expr`
+
+##### Semântica para Number
+Retorna `true` se e somente se o valor representado pelo objeto cujo método 
+é invoca for **maior e diferente** que o valor numérico represetado por `rhs`.
+
+##### Semântica para String
+Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
+é diferente da string representada por `rhs` e deve ser ordenada 
+lexicograficamente **depois** da `String` representada por `rhs`.
+
+
+#### Is
+- Método de `T`: `def infix __is(rhs: Class) : Bool`
+  - Proíbido sobreescrever
+- Tipos built-in aplicáveis: Descendentes de [Object](#object)
+- Sintaxe: `expr -> expr is IDENT`
+
+##### Semântica 
+Retorna true se, e somente se, o objeto para o qual o método `__is` é invocado
+é uma instância direta ou indireta da classe representada pelo objeto `Class` 
+referênciado por `rhs`.
+
+
+
+#### Igualdade
+- Método de `T`: `def infix __equals(rhs: Class) : Bool`
+- Tipos built-in aplicáveis: Descendentes de [Object](#object)
+- Sintaxe: `expr -> expr == expr`
+
+##### Semântica 
+Retorna true se, e somente se, os dois objetos são iguais. [Number](#number) 
+e [String](#string) implementam esse operador de modo que seus conteúdos 
+sejam comparados (no caso de `String`, a comparação é sensível a case).
+
+Para os demais objetos, a implementação em [Object](#object) verifica apenas 
+se os objetos envolvidos na operação são a mesma instância, apenas se forem 
+a mesma instância serão considerados iguais.
+
+#### Diferença
+- Método de `T`: `def infix __notequals(rhs: Class) : Bool`
+- Tipos built-in aplicáveis: Descendentes de [Object](#object)
+- Sintaxe: `expr -> expr != expr`
+
+##### Semântica 
+Equivalente a `!__equals(rhs)`, veja [Object](#object).
+
+
+#### And
+- Método de `T`: `def infix __and(rhs: Class) : Bool`
+- Tipos built-in aplicáveis: [Bool](#bool)
+- Sintaxe: `expr -> expr and expr`
+
+##### Semântica para Bool
+```ruby
+class Bool {
+    def infix __and(rhs: Bool) : Bool {
+        if (this == true) {
+            if (rhs == true) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+
+#### Or
+- Método de `T`: `def infix __or(rhs: Class) : Bool`
+- Tipos built-in aplicáveis: [Bool](#bool)
+- Sintaxe: `expr -> expr and expr`
+
+
+##### Semântica para Bool
+```ruby
+class Bool {
+    def infix __or(rhs : Bool) : Bool {
+        if (this == true) {
+            return true;
+        }
+        if (rhs == true) {
+            return true;
+        }
+        return false;
+    }
+}
+```
+
 
 ## Statements
 
@@ -313,14 +691,63 @@ consistência da linguagem e comportamento intuítivo.
 ## Símbolos pré-definidos
 > TODO
 
-### Tipos numéricos
+### Object
+Classe raiz de toda hierarquia de objetos. Implícitamente, toda classe sem 
+nenhum pai herda de Object.
+
+```ruby
+class Object {
+    public Number __id;
+
+    def infix __equals(rhs: Object): Bool { 
+        return __id == rhs.__id;
+    }
+    def infix __notequals(rhs: Object): Bool { 
+        return !__equals(rhs);
+    }
+    def infix __is(rhs: Class): Bool { /*...*/ }
+}
+```
+
+### Null
+Instância de object cujo membro `__id` é zero. Essa instância não repeita as 
+regras de tipagem podendo simultâneamente assumir o papel de qualquer 
+tipo da linguagem.
+
+
+### Number
 > TODO
 
-#### Int
+### Bool
 > TODO
+
+#### true
+Instância de Bool com o valor `true`
+
+#### false
+Instância de Bool om o valor `false`
 
 ### String
 > TODO
+
+### Class
+A [classe](#classes) Class serve para que classes possam ser tratadas 
+como valores. Na versão atual da linguagem, instâncias de `Class` são 
+apenas usadas com o operador [is](#is).
+
+O mesmo identificador que identifica o tipo, se utilizado em um contexto 
+onde é esperada uma referência nomeada, como em uma expressão, irá se 
+referir à uma referência implícitamente criada para se referir à instância 
+de `Class` também implícitamente criada pela definição de uma classe. A 
+referência implícita é criada no mesmo escopo onde a classe foi definida, 
+e pode ser obscurescida por definições de variáveis e argumentos com o 
+mesmo nome em escopos filhos.
+
+```ruby
+class Class {
+    /* empty */
+}
+```
 
 ### Entrada/Saída
 
