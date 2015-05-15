@@ -327,7 +327,7 @@ nr | precedência (decrescente)                                                 
  7 | [and](#and)                                                                     | Esquerda
  8 | [or](#or)                                                                       | Esquerda
  9 | [=](#atribuição)                                                                | Direita
-10 | métodos infixados                                                               | Esquerda
+10 | [métodos infixados](#métodos-infixados)                                         | Esquerda
 
 Em lyra, todos os operadores são implementados através de métodos. O 
 compilador, ao processar uma expressão, converte a expressão com operadores em 
@@ -411,14 +411,11 @@ redefinida pelo usuário com uma semântica descrita, o efeito colateral
 de redefinição da referência envolvida na operação não pode ser 
 removido ou alterado.
 
-Esses operadores são a única situação, além do comando de atribuição onde 
-referências são alteradas. Esse comportamento ocorre para garantir 
-consistência da linguagem e comportamento intuítivo.
-
-> Se ++ e -- afetassem diretamente o objeto referenciado, os tipos numéricos 
-> não seriam mais imutáveis, e precisariamos de dois tipos de passagem de 
-> parametros definição de ++/-- como açucar sintático resolve esse problema
-> com menos esforço.
+Esses dois operadores são a única situação além do operador [=](#atribuição) 
+onde referências são afetadas. Isso ocorre pois intuítivamente `x++` sempre 
+afeta `x`, a alteração na referência permite que tipos imutáveis como 
+[Number](#Number) implementem versões imutáveis de `__inc()` sem induzir o 
+programador a cometer um acidente grave.
 
 #### Negação
 - Método de `T`: `def infix __not : T`
@@ -714,6 +711,42 @@ class Bool {
 }
 ```
 
+#### Atribuição
+- Método: N/A, implementado pelo compilador
+- Aplicável à referências ([Variáveis](#variáveis) e [Fields](#fields)).
+- Sintaxe: `expr -> IDENT = expr`
+- Atributos: N/A
+
+##### Semântica
+Altera o objeto referenciado pela [variável](#variáveis) identificada por 
+`IDENT(0)`. A atribuição está sujeita as regras de tipagem, usuais: o [tipo 
+estático](#tipo-estático) de `expr(0)` deve ser compatível com o tipo 
+estático da variável identificada por `IDENT(0)`.
+
+`IDENT(0)` deve se referir à uma variável já acessível (veja [Tempo de vida 
+de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)). 
+
+O retorno dessa expressão é o novo valor da variável `IDENT(0)`, que deve 
+ser a referência resultande de `expr(0)`.
+
+#### Métodos infixados
+- Método: o próprio método
+- Aplicável a qualquer tipo
+- Sintaxe: `expr -> expr IDENT expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + "." + IDENT(0) + "(" + expr(1) + ")");`
+
+##### Semântica
+
+A semântica de um método infixado definido pelo usuário é, obviámente, 
+definida pelo usuário. As únicas obrigatoriedades impostas pela linguuagem 
+são:
+
+- Métodos infixados de usuário possuem o menor nível de precedência
+- Todos os métodos infixados de usuário compartilham o mesmo nível de precedência
+- Todos os métodos infixados de usuário tem associatividade a esquerda.
+
+> Não há suporte a métodos infixados de usuário unários, para essas situações 
+> use métodos normais.
 
 ## Statements
 
