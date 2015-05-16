@@ -6,6 +6,7 @@
   - [Expressões semânticas](#expressões-semânticas)
     - [lookup](#lookup)
     - [forall](#forall)
+    - [ifexists](#ifexists)
     - [convertible](#convertible)
     - [is_a](#is_a)
 - [Valores e Objetos](#valores-e-objetos)
@@ -47,7 +48,7 @@
   - [nop](#nop)
   - [Statement de Escopo](#statement-de-escopo)
   - [Declaração de variável](#declaração-de-variável)
-  - [Statement super](#statement-super)
+  - [super](#super)
   - [if](#if)
   - [for](#for)
   - [while](#while)
@@ -147,6 +148,18 @@ argumento:
 ```
 forall(x, ruleA(x).attrib = !ruleB(x).attrib)
 ```
+
+#### ifexists
+```
+ifexists(expr, expr_then, expr_else)
+```
+
+Caso `expr` se refira à uma variável sintática que exista (por exemplo 
+`expr(0)` em `'for' '(' varDecl? ';'  expr ';' expr')'`, retorna o 
+resultado da expressão semântica `expr_then`. Caso `expr` se refira à uma 
+variável sintática que não exista, então `ifexists` retorna o resultado 
+de avaliar `expr_else`.
+
 
 #### convertible
 ```
@@ -968,13 +981,111 @@ o objeto resultante de `expr(x)` será usado na criação de um objeto do
 tipo `lookup(type.IDENT(0))` de acordo com o caminho identificado por 
 [convertible](#convertible).
 
-### Statement super
+### super
+Sintaxe: `'super(' (expr (',' expr)*)? ')'`
+
+Define qual construtor da classe pai (veja [herança](#herança)) deve 
+ser usado para construir a instância sendo construída pelo construtor atual.
+Só pode ser usado dentro de construtores.
+
+Se em um construtor, nenhum `super` for usado, o objeto pai é construído 
+usando o contrutor padrão (mesmo que ele tenha sido definido pelo usuário) 
+antes que o primeiro statement do construtor do filho seja executado.
+
+Caso um `super` seja usado no construtor de um filho, a classe pai não 
+será construída até a execução de ao menos um dos statements. Construir o 
+objeto pai duas vezes, nenhuma vez, ou tentar utilizar o objeto pai antes 
+de sua construção são erros em tempo de execução, e o compilador não 
+precisa detectá-los.
+
+Caso o compilador detecte erros relativos ao mal uso de `super`, tais erros 
+devem ser apresentados como warnings.
+
 ### if
+Sintaxe: 
+```
+ifstat -> 'if' '(' expr ')' '{' statement+ '}' ('else' '{' statement+ '}') ?
+```
+
+Se `expr` resultar em `true`, apenas os statements no primeiro grupo de 
+chaves seão executados, caso contrário, apenas os statements associados ao 
+`else` serã executados. `expr` deve ser convertível à `Bool`.
+
+```
+ifstat.assert_expr_type = convertible(expr(0).type, lookup('Bool'))
+```
+
+As chaves definem escopos indivudais para o `if` e para o `else`. Variáveis 
+alocadas nesses escopos só serão alocadas caso os statements do bloco sejam 
+escolhidos para execução após avaliação da expressão. Sendo um statement, 
+`if`s podem ser aninhados sem restrição além das inpostas pelos recursos do 
+compilador, como memória.
+
 ### for
+Sintaxe: 
+```
+forstat -> 'for' '(' varDecl? ';' expr? ';' expr? ')' '{' statement+ '}'
+```
+
+Executa os statements dentro das chaves repretidamente enquanto `expr(0)` 
+produzir como resultado `true`. `expr(0)` deve produzir um resultado 
+convertível para `Bool`:
+
+```
+forstat.assert_expr_type = ifexists(expr(0), 
+    convertible(expr(0).type, lookup('Bool')),
+    true
+)
+```
+
+Antes da primeira iteração do for, o statement de 
+[declaração de variáveis](#declaração-de-variável) `varDecl(0)` é executado 
+dentro do escopo do `for`. O escopo do `for` é distinto do escopo 
+delimitado pelas chaves, mas o encapsula.
+
+Após a execução de `varDecl(0)`, `expr(0)` é avaliada para definir se a 
+primeira iteração do loop deve ser realizada. Caso `expr(0)` produza um 
+resultado igual à `true`, ou tenha sido omitida, uma iteração será 
+executada. Uma iteração do loop é consiste em:
+
+- Criar o escopo delimitado pelas chaves, dentro do escopo do `for`.
+- Executar em sequência todos os statements dentro das chaves.
+  - Um [break](#break) ou [continue](#continue) filho sintático direto 
+    do `for` causa o término imediato da iteração e destruição do escopo;
+- Destruir o escopo criado para essa iteração.
+- Avaliar a expressão `expr(1)`, caso tenha sido fornecida e ignorar seu 
+  resultado.
+  - A expressão `expr(1)` executa dentro do escopo do `for`, e não no escopo 
+    delimitado pelas chaves.
+
+Após a execução de cada iteração, `expr(0)` é avaliada novamente, se 
+presente, e caso `expr(0)` produza um valor igual à `true`, ou tenha sido 
+omitida, uma nova iteração é iniciada.
+
+Quando `expr(0)` produz um resultado igual a `false`, ão haverá execução da 
+próxima iteração, e o for terminará. O término do `for` implica a destruição 
+do escopo criado pelo próprio `for`.
+
+Durante a execução de uma iteração, um statement de [break](#break) 
+executado  diretamente na iteração do `for` ([break](#break)s executados 
+dentro de statements constituíntes do corpo do `for` não se aplicam ao `for`) 
+causará o término imediato do `for`, causando os mesmos efeitos que os 
+descritos anteriormente. Ao realizar um `break`, os statements poteriores ao 
+`break` na ordem de execução do programa não serão executados.
+
+De maneira similar ao [break](#break), um statement de [continue](#continue), 
+sintáticamente filho direto do for, causará a interrupção imediata da iteração 
+e destruição do escopo da iteração. Após um [continue](#continue), 
+`expr(1)`, se presente, será executado; A condição definida por `expr(0)` 
+será novamente avaliada, e caso o resultado  seja `true`, ou expr(0) tenha 
+sido omitida, o for continuará em execução, iniciando uma nova iteração.
+
 ### while
 ### forever
 ### switch
+
 ### break
+
 ### continue
 
 
