@@ -56,6 +56,7 @@
   - [switch](#switch)
   - [break](#break)
   - [continue](#continue)
+  - [return](#return)
 - [Classes](#classes-e-interfaces) *
   - [Métodos](#métodos) *
   - [Fields](#fields) *
@@ -1024,7 +1025,7 @@ compilador, como memória.
 ### for
 Sintaxe: 
 ```
-forstat -> 'for' '(' varDecl? ';' expr? ';' expr? ')' '{' statement+ '}'
+forstat -> 'for' varDecl? ';' expr? ';' expr? '{' statement+ '}'
 ```
 
 Executa os statements dentro das chaves repretidamente enquanto `expr(0)` 
@@ -1081,12 +1082,41 @@ será novamente avaliada, e caso o resultado  seja `true`, ou expr(0) tenha
 sido omitida, o for continuará em execução, iniciando uma nova iteração.
 
 ### while
+Sintaxe:
+```
+whilestat -> 'while' '(' expr ')' '{' statement+ '}'
+```
+
+Semânticamente equivalente à um [for](#for) com `varDecl(0)` e  `expr(1)` 
+omitidos.
+
+```
+whilestat.as_for = lyra('for ;' + expr(0) + '; {' + statement + '}')
+```
+
 ### forever
+Sintaxe:
+```
+foreverstat -> 'forever' '{' statement+ '}'
+```
+
+Semânticamente equivalente à um [for](#for) com `varDecl(0)`, `expr(0)` e 
+`expr(1)` omitidos:
+
+```
+foreverstat.as_for = lyra('for ;; {' + statement + '}')
+```
+
 ### switch
+
 
 ### break
 
+
 ### continue
+
+
+### return
 
 
 
