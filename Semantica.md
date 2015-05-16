@@ -81,10 +81,10 @@
 
 ### Identificador
 Nome atribuído à um [símbolo](#símbolo). Identificadores são usados para 
-se representar simbólicamente.
+se representar simbolicamente.
 
 O identificador identifica o símbolo dentro do [escopo](#escopo) desse 
-símbolo. Consulte a definição do tipo do símbolo referênciado para obter 
+símbolo. Consulte a definição do tipo do símbolo referenciado para obter 
 as regras semânticas relativas ao escopo e a visibilidade do símbolo. 
 
 ### Símbolo
@@ -106,7 +106,7 @@ onde foram definidos.
 
 ### Expressões semânticas
 
-Na definição dos atributos semânticos é utilizada uma pseudo-linguagem para 
+Na definição dos atributos semânticos é utilizada uma psudo linguagem para 
 construir expressões semânticas utilizadas para definir os atributos 
 semânticos. 
 
@@ -117,13 +117,13 @@ sua definição neste documento, no entanto, atributos cujo nome inicia com
 - Expressões que definem esses atributos sempre são avaliadas para 
   `true`ou `false`
 - Caso a expressão avalie para `false`, o código lyra para o qual o atributo 
-  foi computado está semânticamente incorreto, e o compilador deve emitir um 
+  foi computado está semanticamente incorreto, e o compilador deve emitir um 
   erro.
 
-Abaixo são definidas algumas das funções da pesudo-linguagem.
+Abaixo são definidas algumas das funções da pseudo linguagem.
 
 #### lookup
-Busca na tabela de símbolos o símbolo idetificado pela string fornecida como 
+Busca na tabela de símbolos o símbolo identificado pela string fornecida como 
 argumento. O símbolo pode ser um tipo, variável ou método e pode ser repassado 
 à outras funções, como [convertible](#convertible) e [is_a](#is_a).
 
@@ -133,11 +133,11 @@ a expressão semântica atual está sendo computada.
 #### forall
 `forall(x, semantic_expr_using_x)` avalia a expressão `semantic_expr_using_x` 
 para todo valor possível de x onde seja possível avaliar a expressão. `x` 
-normalmente é transformado em um inteiro, no entanto o singificado de `x` 
+normalmente é transformado em um inteiro, no entanto o significado de `x` 
 e os valores de `x` são inferidos a partir do contexto onde `x` é usado na 
 expressão fornecida. 
 
-O retorno de forall é `true` se, e somente se, para todas as instânciações 
+O retorno de forall é `true` se, e somente se, para todas as instanciações 
 possíveis de `x`, a expressão avaliada produziu um valor `true`. 
 
 ```
@@ -221,13 +221,13 @@ Caso não exista um método que satisfaça esses requisitos, a função retorna
 
 Overloading de métodos é resolvido de acordo com o seguinte algoritmo:
 
-- Construa o conjunto `C1` de métodos estáticamente acessíveis da classe 
-  `c` (são métodos deinidas na classe `c`, em seus [pais](#herança) diretos 
+- Construa o conjunto `C1` de métodos estaticamente acessíveis da classe 
+  `c` (são métodos definidas na classe `c`, em seus [pais](#herança) diretos 
   ou indiretos, ou em [interfaces](#Interfaces) implementadas pela classe);
-- Construa `C2` removendo símbolos que sejam overrides de outros métoods, 
-  matenha apenas os símbolos definidos nos tipos mais genéricos.
+- Construa `C2` removendo símbolos que sejam overrides de outros métodos, 
+  mantenha apenas os símbolos definidos nos tipos mais genéricos.
 - Construa `C3` mantendo apenas os métodos de `C2` que possuem tantos 
-  parâmetros quanto o tamnho da lista `a...`
+  parâmetros quanto o tamanho da lista `a...`
 - Existe algum método `m` em  `C3` tal que para todo parâmetro `p[i]` de 
   `m`, `is_a(a[i], p[i]) == true`?
   - Se existir, retorne o símbolo desse método.
@@ -273,7 +273,7 @@ e manipulados. Objetos são criados por expressões e opcionalmente
 associados à uma [referência nomeada](#referência-nomeada), por 
 exemplo, na forma de uma variável.
 
-Em particular, dois sub-tipos de expressão podem ser classificadas como 
+Em particular, dois subtipos de expressão podem ser classificadas como 
 <a name="object-expressions">*object expressions*</a>, servindo especialmente 
 para a criação de objetos:
 
@@ -314,7 +314,7 @@ propósitos de verificação e semântica e geração de código, incluindo
 O tipo dinâmico pode ser igual ao próprio tipo estático, ou uma especialização 
 deste.
 
-A tabela abaixo define como o tipo estático pode ser cálculado de acordo com 
+A tabela abaixo define como o tipo estático pode ser calculado de acordo com 
 atributos associados à gramática da linguagem lyra. Lembre que como a maioria 
 dos [operadores](#operadores) são reescritos para chamadas de método, os 
 elementos sintáticos relacionados com esses operadores não possuem o atributo
@@ -335,9 +335,9 @@ Sintaxe                                       |  Atributo Semântico type
 [varDecl](#declaração-de-variável)`-> type varDeclUnit (',' varDeclUnit)* ('=' expr (',' expr)* )?;` | Para todo `x`: `lookup(varDeclUnit(x).IDENT(0)).type = lookup(type.IDENT(0))`
 
 ### Referências
-Lyra não permite que objetos sejam acessados direta e explícitamente, ao invés 
+Lyra não permite que objetos sejam acessados direta e explicitamente, ao invés 
 disso, referências são usadas para intermediar o acesso à objetos. Enquanto 
-objetos possuem tempo de vida possívelmente não relacionado com o escopo onde 
+objetos possuem tempo de vida possivelmente não relacionado com o escopo onde 
 eles são originalmente construídos, referências possuem uma relação estrita 
 com o escopo onde são definidas.
 
@@ -352,13 +352,13 @@ Uma referência pode ser:
 - <a name="referência-anônima"></a>*anônima*: Não possui um nome associado.
 
 Referências anônimas não podem ter seu objeto referenciado alterado e nunca 
-são nulas. Referências anônimas são criadas implícitamente para se referir a 
+são nulas. Referências anônimas são criadas implicitamente para se referir a 
 objetos produzidos a partir de _expressões_, incluindo _literais_ e retornos 
 de métodos.
 
 Uma referência _nomeada_ é criada na forma de uma _variável_, _argumento_, 
 ou _field_ e se não incializada no momento de sua declaração, recebe como 
-valor incial a referencia nula _null_. O símbolo usado para identificar a 
+valor inicial a referencia nula _null_. O símbolo usado para identificar a 
 entidade agindo como referência (_variável_, _argumento_, _field_) também 
 pode ser chamado de um *nome*. Referências nomeadas podem ser alteradas 
 usando o comando de _atribuição_ *=* e podem passar a se referir 
@@ -395,7 +395,7 @@ detectado em tempo de compilação.
 Ao utilizar a sintaxe onde múltiplas variáveis com o mesmo tipo são 
 declaradas no mesmo [statement](#statements), as referências são criadas 
 e inicializadas da esquerda para a direita, no entanto como todas as 
-referências estão no mesmo statement, elas não podem referênciar umas às 
+referências estão no mesmo statement, elas não podem referenciar umas às 
 outras, mesmo as referências entre elas ocorra de maneira consistente com 
 a criação das referências.
 
@@ -428,9 +428,9 @@ Se no statement onde for declarada, a variável não receber uma
 [expressão](#expressões) para sua inicialização, a referência não possuirá 
 nenhum objeto associado, sendo comparada como igual à referência 
 [null](#null) pelo operador [=](#igualdade). A tentativa de acessar o objeto 
-de uma referância nula é um erro semântico em tempo de execução e o 
+de uma referencia nula é um erro semântico em tempo de execução e o 
 compilador não é obrigado verificar esse tipo de erro. Se um compilador 
-implementar algum tipo de verificação, tal verificação deve no maimo produzir 
+implementar algum tipo de verificação, tal verificação deve no máximo produzir 
 um *warning*, mesmo que o compilador possa afirmar com total certeza que o 
 erro irá ocorrer durante a execução.
 
@@ -476,7 +476,7 @@ Exemplo:
 
 ```ruby
 class A {
-    def aquare(x : Int) : Int { 
+    def square(x : Int) : Int { 
         x = x * x; //alteração na referência
         //    ^--> Novo objeto Int criado
         return x;
@@ -511,7 +511,7 @@ objetos envolvidos, mas  sim produzem novos objetos.
 
 ## Expressões
 
-Uma expresão pode ser obtida através de uma única referência à um objeto, ou 
+Uma expressão pode ser obtida através de uma única referência à um objeto, ou 
 através de operações que envolvam referências a objetos e produzam outra 
 referência.
 
@@ -532,7 +532,7 @@ referência à esse mesmo objeto.
 > TODO
 
 ### Operadores
-Lyra fornece todos os operadores aritiméticos comuns, operadores de 
+Lyra fornece todos os operadores aritméticos comuns, operadores de 
 comparação, operadores lógicos e a possibilidade de usar métodos como 
 operadores.  A seguir é apresentada a tabela de precedência de operadores 
 da linguagem:
@@ -553,7 +553,7 @@ nr | precedência (decrescente)                                                 
 
 Em lyra, todos os operadores são implementados através de métodos. O 
 compilador, ao processar uma expressão, converte a expressão com operadores em 
-uma expressão equivalente que consiste únicamente de 
+uma expressão equivalente que consiste unicamente de 
 [expressões elementares](#expressões-elementares) compostas por 
 [chamadas de método](#chamadas-de-método). Uma expressão de operadores sempre 
 será convertida em uma única chamada de método, cujos argumentos podem ser 
@@ -562,7 +562,7 @@ da expressão é o resultado da chamada de método resultante da reescrita
 realizada pelo compilador.
 
 O algoritmo de conversão de expressões com operadores em expressões de 
-chamadas de métodos é razoávelmente simples, e é formalizado na forma de 
+chamadas de métodos é razoavelmente simples, e é formalizado na forma de 
 uma gramática de atributos. O atributo que define a expressão lyra 
 equivalente à expressão com operadores é chamado `mexpr` (de method 
 expression) e a definição de como esse atributo é sintetizado é fornecida na 
@@ -572,18 +572,18 @@ documentação de cada um dos operadores.
 > produz uma representação equivalente ao que seria produzido caso a string 
 > fosse processada pelo compilador lyra no contexto dentro do código lyra 
 > onde o atributo está sendo computado. A linguagem usada para definir os 
-> atributos é uma pseudo-linguagem.
+> atributos é uma psudo linguagem.
 
 Os operadores [=](#atribuição) e [.](#acesso-a-membro) não são convertidos 
 pelo atributo mexpr. Tais operadores não são implementados diretamente pelo 
-compilador e não podem ser sobreescritos pelo código lyra.
+compilador e não podem ser sobrescritos pelo código lyra.
 
 As subseções subsequentes descrevem a semântica de cada um dos operadores 
 built-in, de acordo com os tipos built-in da linguagem aos quais os 
 operadores se aplicam.
 
-Tipos definidos pelo usuário podem sobreescrever esses métodos e implementar 
-semânticas não necessáriamente alinhadas com a descrita nessa especificação.
+Tipos definidos pelo usuário podem sobrescrever esses métodos e implementar 
+semânticas não necessariamente alinhadas com a descrita nessa especificação.
  
 #### Incremento-Decremento pós-fixado
 - Métodos de `T`:
@@ -634,7 +634,7 @@ de redefinição da referência envolvida na operação não pode ser
 removido ou alterado.
 
 Esses dois operadores são a única situação além do operador [=](#atribuição) 
-onde referências são afetadas. Isso ocorre pois intuítivamente `x++` sempre 
+onde referências são afetadas. Isso ocorre pois intuitivamente `x++` sempre 
 afeta `x`, a alteração na referência permite que tipos imutáveis como 
 [Number](#Number) implementem versões imutáveis de `__inc()` sem induzir o 
 programador a cometer um acidente grave.
@@ -697,7 +697,7 @@ class Number {
 - Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__negative");`
 
 ##### Semântica
-Mutiplica o número por (-1), efetivamente invertendo o sinal do número. 
+Multiplica o número por (-1), efetivamente invertendo o sinal do número. 
 Literais negativos não fazem menção a esse método, pois já são léxicamente 
 interpretados como números negativos.
 
@@ -718,8 +718,8 @@ class Number {
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__multiplied(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
-Produz um novo Number tal que o valor númerico representado por esse 
-número seja o correspondente à multiplicação do valor númerico 
+Produz um novo Number tal que o valor numérico representado por esse 
+número seja o correspondente à multiplicação do valor numérico 
 representado pelo objeto cujo método é invocado pelo valor numérico 
 representado por `rhs`.
 
@@ -730,8 +730,8 @@ representado por `rhs`.
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__divided(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
-Produz um novo Number tal que o valor númerico representado por esse 
-número seja o correspondente à divisão do valor númerico 
+Produz um novo Number tal que o valor numérico representado por esse 
+número seja o correspondente à divisão do valor numérico 
 representado pelo objeto cujo método é invocado pelo valor numérico 
 representado por `rhs`.
 
@@ -743,8 +743,8 @@ representado por `rhs`.
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__remainder(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
-Produz um novo Number tal que o valor númerico representado por esse 
-número seja o correspondente ao resto da divisão inteira do valor númerico 
+Produz um novo Number tal que o valor numérico representado por esse 
+número seja o correspondente ao resto da divisão inteira do valor numérico 
 representado pelo objeto cujo método é invocado pelo valor numérico 
 representado por `rhs`.
 
@@ -761,8 +761,8 @@ uma instância de [Int](#int).
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__added(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
-Produz um novo Number tal que o valor númerico representado por esse 
-número seja o correspondente à soma do valor númerico representado pelo 
+Produz um novo Number tal que o valor numérico representado por esse 
+número seja o correspondente à soma do valor numérico representado pelo 
 objeto cujo método é invocado com o valor numérico representado por `rhs`.
 
 
@@ -773,8 +773,8 @@ objeto cujo método é invocado com o valor numérico representado por `rhs`.
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__subtracted(" + expr(1) + ")");`
 
 ##### Semântica para tipos built-in
-Produz um novo Number tal que o valor númerico representado por esse 
-número seja o correspondente à subtração do valor númerico representado pelo 
+Produz um novo Number tal que o valor numérico representado por esse 
+número seja o correspondente à subtração do valor numérico representado pelo 
 objeto cujo método é invocado pelo valor numérico representado por `rhs`.
 
 
@@ -788,7 +788,7 @@ objeto cujo método é invocado pelo valor numérico representado por `rhs`.
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
-é invoca for **menor e diferente** que o valor numérico represetado por `rhs`.
+é invoca for **menor e diferente** que o valor numérico representado por `rhs`.
 
 ##### Semântica para String
 Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
@@ -807,7 +807,7 @@ lexicograficamente **antes** da `String` representada por `rhs`.
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
-é invoca for **menor ou igual** que o valor numérico represetado por `rhs`.
+é invoca for **menor ou igual** que o valor numérico representado por `rhs`.
 
 ##### Semântica para String
 Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
@@ -825,7 +825,7 @@ deve ser ordenada lexicograficamente **antes** da `String` representada por
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
-é invoca for **mario ou igual** que o valor numérico represetado por `rhs`.
+é invoca for **maior ou igual** que o valor numérico representado por `rhs`.
 
 ##### Semântica para String
 Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
@@ -834,16 +834,16 @@ deve ser ordenada lexicograficamente **depois** da `String` representada por
 
 
 #### Maior
-- Método de `T`: `def infix __greater(rhs: T) : Bool`
+- Método de `T`: `def infix __gretar(rhs: T) : Bool`
 - Tipos built-in aplicáveis: 
   - `T` = [Number](#number)
   - `T` = [String](#string)
 - Sintaxe: `expr -> expr > expr`
-- Atributos: `expr.mexpr = lyra(expr(0)  + ".__greater(" + expr(1) + ")");`
+- Atributos: `expr.mexpr = lyra(expr(0)  + ".__gretar(" + expr(1) + ")");`
 
 ##### Semântica para Number
 Retorna `true` se e somente se o valor representado pelo objeto cujo método 
-é invoca for **maior e diferente** que o valor numérico represetado por `rhs`.
+é invoca for **maior e diferente** que o valor numérico representado por `rhs`.
 
 ##### Semântica para String
 Retorna `true` se e somente se a [String](#string) cujo método foi invocado 
@@ -853,7 +853,7 @@ lexicograficamente **depois** da `String` representada por `rhs`.
 
 #### Is
 - Método de `T`: `def infix __is(rhs: Class) : Bool`
-  - Proíbido sobreescrever
+  - Proibido sobrescrever
 - Tipos built-in aplicáveis: Descendentes de [Object](#object)
 - Sintaxe: `expr -> expr is IDENT`
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".__is(" + expr(1) + ")");`
@@ -861,7 +861,7 @@ lexicograficamente **depois** da `String` representada por `rhs`.
 ##### Semântica 
 Retorna true se, e somente se, o objeto para o qual o método `__is` é invocado
 é uma instância direta ou indireta da classe representada pelo objeto `Class` 
-referênciado por `rhs`.
+referenciado por `rhs`.
 
 
 
@@ -949,7 +949,7 @@ estático da variável identificada por `IDENT(0)`.
 de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)). 
 
 O retorno dessa expressão é o novo valor da variável `IDENT(0)`, que deve 
-ser a referência resultande de `expr(0)`.
+ser a referência resultando de `expr(0)`.
 
 #### Métodos infixados
 - Método: o próprio método
@@ -959,8 +959,8 @@ ser a referência resultande de `expr(0)`.
 
 ##### Semântica
 
-A semântica de um método infixado definido pelo usuário é, obviámente, 
-definida pelo usuário. As únicas obrigatoriedades impostas pela linguuagem 
+A semântica de um método infixado definido pelo usuário é, obviamente, 
+definida pelo usuário. As únicas obrigatoriedades impostas pela linguagem 
 são:
 
 - Métodos infixados de usuário possuem o menor nível de precedência
@@ -1004,13 +1004,13 @@ Sintaxe: `statement -> expr ';'`
 
 Computa uma expressão e ignora o resultado. Apenas efeitos colaterais da 
 expressão, como alterações em objetos, alterações de referências 
-nomeadas permancem.
+nomeadas permanecem.
 
 ### nop
 Sintaxe: `statement -> ';'`
 
 Não produz nenhum efeito colateral, nem mesmo um pequeno atraso da execução.
-Esse statemen é inútil.
+Esse statement é inútil.
 
 ### Statement de Escopo
 Sintaxe: `scopestat -> '{' statement+ '}'`
@@ -1033,7 +1033,7 @@ partir do próximo [statement](#statements) até o final do escopo onde foram
 declaradas. Veja 
 [Tempo de vida de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)
 
-Se a incialização (após o `'='`) for omitida, todas as variáveis iniciarão 
+Se a inicialização (após o `'='`) for omitida, todas as variáveis iniciarão 
 referenciando o objeto [null](#null). Se a inicialização for fornecida, devem 
 ser fornecidas tantas expressões quanto variáveis que foram declaradas. Todas 
 as expressões na lista de inicialização devem possuir como 
@@ -1066,7 +1066,7 @@ ser usado para construir a instância sendo construída pelo construtor atual.
 Só pode ser usado dentro de construtores.
 
 Se em um construtor, nenhum `super` for usado, o objeto pai é construído 
-usando o contrutor padrão (mesmo que ele tenha sido definido pelo usuário) 
+usando o construtor padrão (mesmo que ele tenha sido definido pelo usuário) 
 antes que o primeiro statement do construtor do filho seja executado.
 
 Caso um `super` seja usado no construtor de um filho, a classe pai não 
@@ -1085,17 +1085,17 @@ ifstat -> 'if' '(' expr ')' '{' statement+ '}' ('else' '{' statement+ '}') ?
 ```
 
 Se `expr` resultar em `true`, apenas os statements no primeiro grupo de 
-chaves seão executados, caso contrário, apenas os statements associados ao 
-`else` serã executados. `expr` deve ser convertível à `Bool`.
+chaves serão executados, caso contrário, apenas os statements associados ao 
+`else` será executados. `expr` deve ser convertível à `Bool`.
 
 ```
 ifstat.assert_expr_type = convertible(expr(0).type, lookup('Bool'))
 ```
 
-As chaves definem escopos indivudais para o `if` e para o `else`. Variáveis 
+As chaves definem escopos individuais para o `if` e para o `else`. Variáveis 
 alocadas nesses escopos só serão alocadas caso os statements do bloco sejam 
 escolhidos para execução após avaliação da expressão. Sendo um statement, 
-`if`s podem ser aninhados sem restrição além das inpostas pelos recursos do 
+`if`s podem ser aninhados sem restrição além das impostas pelos recursos do 
 compilador, como memória.
 
 ### for
@@ -1104,7 +1104,7 @@ Sintaxe:
 forstat -> 'for' varDecl? ';' expr? ';' expr? '{' statement+ '}'
 ```
 
-Executa os statements dentro das chaves repretidamente enquanto `expr(0)` 
+Executa os statements dentro das chaves repetidamente enquanto `expr(0)` 
 produzir como resultado `true`. `expr(0)` deve produzir um resultado 
 convertível para `Bool`:
 
@@ -1145,13 +1145,13 @@ do escopo criado pelo próprio `for`.
 
 Durante a execução de uma iteração, um statement de [break](#break) 
 executado  diretamente na iteração do `for` ([break](#break)s executados 
-dentro de statements constituíntes do corpo do `for` não se aplicam ao `for`) 
+dentro de statements constituintes do corpo do `for` não se aplicam ao `for`) 
 causará o término imediato do `for`, causando os mesmos efeitos que os 
-descritos anteriormente. Ao realizar um `break`, os statements poteriores ao 
+descritos anteriormente. Ao realizar um `break`, os statements posteriores ao 
 `break` na ordem de execução do programa não serão executados.
 
 De maneira similar ao [break](#break), um statement de [continue](#continue), 
-sintáticamente filho direto do for, causará a interrupção imediata da iteração 
+sintaticamente filho direto do for, causará a interrupção imediata da iteração 
 e destruição do escopo da iteração. Após um [continue](#continue), 
 `expr(1)`, se presente, será executado; A condição definida por `expr(0)` 
 será novamente avaliada, e caso o resultado  seja `true`, ou expr(0) tenha 
@@ -1163,7 +1163,7 @@ Sintaxe:
 whilestat -> 'while' '(' expr ')' '{' statement+ '}'
 ```
 
-Semânticamente equivalente à um [for](#for) com `varDecl(0)` e  `expr(1)` 
+Semanticamente equivalente à um [for](#for) com `varDecl(0)` e  `expr(1)` 
 omitidos.
 
 ```
@@ -1176,7 +1176,7 @@ Sintaxe:
 foreverstat -> 'forever' '{' statement+ '}'
 ```
 
-Semânticamente equivalente à um [for](#for) com `varDecl(0)`, `expr(0)` e 
+Semanticamente equivalente à um [for](#for) com `varDecl(0)`, `expr(0)` e 
 `expr(1)` omitidos:
 
 ```
@@ -1228,8 +1228,8 @@ do escopo da iteração executa a expressão pós iteração (apenas
 disponível no [for](#for)) e termina a execução da estrutura de loop, 
 destruindo o escopo da própria estrutura.
 
-Só se aplica à estrutura de loop à qual esse statemente é 
-sintáticamente um filho direto.
+Só se aplica à estrutura de loop à qual esse statement é 
+sintaticamente um filho direto.
 
 ### continue
 Sintaxe: `statement -> 'continue' ';'`
@@ -1240,8 +1240,8 @@ do escopo da iteração e retorno do controle para a lógica da estrutura
 de controle que realiza operações após cada iteração e decide se uma 
 nova iteração deve ser realizada.
 
-Só se aplica à estrutura de loop à qual esse statemente é 
-sintáticamente um filho direto.
+Só se aplica à estrutura de loop à qual esse Statement é 
+sintaticamente um filho direto.
 
 ### return
 Sintaxe: `statement -> 'return' expr? ';'`
@@ -1259,11 +1259,11 @@ returnstat.assert_type = is_a(returnstat.method_type, void)
 );
 ```
 
-`return` pode aparecer em qualquer sub-escopo do método, não importanto a 
+`return` pode aparecer em qualquer sub escopo do método, não importando a 
 profundidade do aninhamento. Antes do retorno efetivo do método, todos os 
 escopos que envolvem o escopo onde o return foi emitido são destruídos na 
 ordem do mais aninhado para o menos aninhado até que por fim o escopo do 
-próprio método será destruído e a referência possívelmente fornecida 
+próprio método será destruído e a referência possivelmente fornecida 
 através de `expr(0)` será entregue à expressão que realizou a chamada 
 do método.
 
@@ -1289,7 +1289,7 @@ do método.
 > TODO
 
 ### Object
-Classe raiz de toda hierarquia de objetos. Implícitamente, toda classe sem 
+Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe sem 
 nenhum pai herda de Object.
 
 ```ruby
@@ -1308,7 +1308,7 @@ class Object {
 
 ### Null
 Instância de object cujo membro `__id` é zero. Essa instância não repeita as 
-regras de tipagem podendo simultâneamente assumir o papel de qualquer 
+regras de tipagem podendo simultaneamente assumir o papel de qualquer 
 tipo da linguagem.
 
 
@@ -1334,10 +1334,10 @@ apenas usadas com o operador [is](#is).
 
 O mesmo identificador que identifica o tipo, se utilizado em um contexto 
 onde é esperada uma referência nomeada, como em uma expressão, irá se 
-referir à uma referência implícitamente criada para se referir à instância 
-de `Class` também implícitamente criada pela definição de uma classe. A 
+referir à uma referência implicitamente criada para se referir à instância 
+de `Class` também implicitamente criada pela definição de uma classe. A 
 referência implícita é criada no mesmo escopo onde a classe foi definida, 
-e pode ser obscurescida por definições de variáveis e argumentos com o 
+e pode ser obscurecida por definições de variáveis e argumentos com o 
 mesmo nome em escopos filhos.
 
 ```ruby
