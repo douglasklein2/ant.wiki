@@ -305,7 +305,20 @@ de um objeto é o apenas o tipo mais especializada capaz de classificar o
 *objeto*.
 
 ### Tipo estático
-> TODO definir tipo estático, lembrar eliminação de operadores.
+O tipo estático de uma [referência](#referências) em lyra é o tipo conforme 
+conhecido em tempo de compilação. Tipos estáticos são usados para vários 
+propósitos de verificação e semântica e geração de código, incluindo 
+[resolução de overload](#resolve_method) e 
+[conversões de tipos](#convertible). 
+
+O tipo dinâmico pode ser igual ao próprio tipo estático, ou uma especialização 
+deste.
+
+A tabela abaixo define como o tipo estático pode ser cálculado de acordo com 
+atributos associados à gramática da linguagem lyra. Lembre que como a maioria 
+dos [operadores](#operadores) são reescritos para chamadas de método, os 
+elementos sintáticos relacionados com esses operadores não possuem o atributo
+type definido.
 
 Sintaxe                                       |  Atributo Semântico type
 ----------------------------------------------|--------------------------
@@ -313,9 +326,9 @@ Sintaxe                                       |  Atributo Semântico type
 `factor -> STRING`                            | `factor.type = String`
 `factor -> NULL`                              | `factor.type = Object`
 `factor -> lvalue`                            | `TODO`
-`factor -> aloc_expr`                         | `factor.type = aloc_expr.type`
+`factor -> alocExpr`                          | `factor.type = alocExpr.type`
 `factor -> BOOLEAN_VALUE`                     | `factor.type = Bool`
-`aloc_expr -> 'new' IDENT '(' args ')'`        | `aloc_expr.type = lookup(IDENT(0)).type`
+`aloc_expr -> 'new' IDENT '(' args ')'`       | `aloc_expr.type = lookup(IDENT(0)).type`
 `aloc_expr -> 'new' IDENT ( '[' expr ']' )+`  | `aloc_expr.type = lookup(IDENT(0)).type`
 `callOp -> IDENT . IDENT ('(' args ')')?`     | `callOp.type = lookup(IDENT(1)).returnType`
 `expr -> IDENT '=' expr`                      | `expr.type = lookup(IDENT(0)).type` 
