@@ -5,6 +5,7 @@
   - [Símbolo](#símbolo)
 - [Valores e Objetos](#valores-e-objetos)
   - [Tipo dinâmico](#tipo-dinâmico)
+  - [Tipo estático](#tipo-estático)
   - [Referências](#referências)
     - [Tempo de vida de referências Anônimas](#tempo-de-vida-de-referências-anônimas)
     - [Tempo de vida de referências Nomeadas](#tempo-de-vida-de-referências-nomeadas)
@@ -344,9 +345,9 @@ da linguagem:
 
 nr | precedência (decrescente)                                                       | Associatividade
 ---|---------------------------------------------------------------------------------|----------------
- 0 | . (acesso a membro)                                                             | N/A
- 1 | [++, --](#incremento-decremento-pós-fixado) (unários pós-fixados)               | N/A
- 2 | [!](#negação), [+](#positividade), [-](#negatividade) (op. unários pré-fixados) | N/A
+ 0 | ., (), []                                                                       | Direita
+ 1 | [++, --](#incremento-decremento-pós-fixado) (unários pós-fixados)               | Esquerda
+ 2 | [!](#negação), [+](#positividade), [-](#negatividade) (op. unários pré-fixados) | Direita
  3 | [*](#multiplicação), [/](#divisão), [%](#módulo)                                | Esquerda
  4 | [+](#adição), [-](#subtração)                                                   | Esquerda
  5 | [<](#menor), [<=](#menor-ou-igual), [>=](#maior-ou-igual), [>](#maior)          | Esquerda
