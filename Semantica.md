@@ -3,6 +3,11 @@
 - [Conceitos básicos](#conceitos-básicos)
   - [Identificador](#identificador)
   - [Símbolo](#símbolo)
+  - [Expressões semânticas](#expressões-semânticas)
+    - [lookup](#lookup)
+    - [forall](#forall)
+    - [convertible](#convertible)
+    - [is_a](#is_a)
 - [Valores e Objetos](#valores-e-objetos)
   - [Tipo dinâmico](#tipo-dinâmico)
   - [Tipo estático](#tipo-estático)
@@ -37,7 +42,19 @@
     - [And](#and)
     - [Or](#or)
     - [Métodos infixados](#métodos-infixados)
-- [Statements](#statements) *
+- [Statements](#statements) 
+  - [Statement Expressão](#statement-expressão)
+  - [nop](#nop)
+  - [Statement de Escopo](#statement-de-escopo)
+  - [Declaração de variável](#declaração-de-variável)
+  - [Statement super](#statement-super)
+  - [if](#if)
+  - [for](#for)
+  - [while](#while)
+  - [forever](#forever)
+  - [switch](#switch)
+  - [break](#break)
+  - [continue](#continue)
 - [Classes](#classes-e-interfaces) *
   - [Métodos](#métodos) *
   - [Fields](#fields) *
@@ -83,6 +100,92 @@ escopo que o símbolo se referem ao símbolo. Alguns símbolos, como
 acesso em escopos relacionados diretamente ou indiretamente com o escopo 
 onde foram definidos.
 
+### Expressões semânticas
+
+Na definição dos atributos semânticos é utilizada uma pseudo-linguagem para 
+construir expressões semânticas utilizadas para definir os atributos 
+semânticos. 
+
+A maioria dos atributos semânticos recebem nomes e significados no momento de 
+sua definição neste documento, no entanto, atributos cujo nome inicia com 
+`assert_` possuem um significado adicional:
+
+- Expressões que definem esses atributos sempre são avaliadas para 
+  `true`ou `false`
+- Caso a expressão avalie para `false`, o código lyra para o qual o atributo 
+  foi computado está semânticamente incorreto, e o compilador deve emitir um 
+  erro.
+
+Abaixo são definidas algumas das funções da pesudo-linguagem.
+
+#### lookup
+Busca na tabela de símbolos o símbolo idetificado pela string fornecida como 
+argumento. O símbolo pode ser um tipo, variável ou método e pode ser repassado 
+à outras funções, como [convertible](#convertible) e [is_a](#is_a).
+
+A busca na tabela de símbolos é sensível ao escopo do código lyra para o qual 
+a expressão semântica atual está sendo computada.
+
+#### forall
+`forall(x, semantic_expr_using_x)` avalia a expressão `semantic_expr_using_x` 
+para todo valor possível de x onde seja possível avaliar a expressão. `x` 
+normalmente é transformado em um inteiro, no entanto o singificado de `x` 
+e os valores de `x` são inferidos a partir do contexto onde `x` é usado na 
+expressão fornecida. 
+
+O retorno de forall é `true` se, e somente se, para todas as instânciações 
+possíveis de `x`, a expressão avaliada produziu um valor `true`. 
+
+```
+grandRule.assert_sober_programmer = 
+    forall(x, ruleA(x).assert_sober_programmer)
+```
+
+A expressão fornecida pode produzir efeitos colaterais, como atribuir um 
+argumento:
+
+```
+forall(x, ruleA(x).attrib = !ruleB(x).attrib)
+```
+
+#### convertible
+```
+convertible(x, y)
+```
+`x` e `y` são símbolos representando tipos e `is_a` retorna `true` se, e 
+somente se:
+
+- `is_a(x, y) == true`; ou
+- `y` define um construtor que recebe um único argumento `z` e 
+  `is_a(x, z) == true`.
+
+Conversões implícitas de tipo em lyra envolvem a criação de um novo objeto 
+do tipo desejado usando um construtor que recebe como único argumento uma 
+instância do tipo que atualmente se tem em mãos. Conversões implícitas 
+não podem ser encadeadas.
+
+
+#### is_a
+```
+is_a(x, y)
+```
+`x` e `y` são símbolos representando tipos e `is_a` retorna `true` se, e 
+somente se:
+
+- `x` e `y` forem o mesmo tipo; ou
+- `x` representa um tipo que é uma especialização de `y`. Os únicos mecanismos 
+   de lyra que permitem esse tipo de relação são [herança](#herança) e 
+   implementação de [interfaces](#interfaces).
+Retorna `true` se, e somente se,  
+
+#### lyra
+Recebe uma string e produz uma representação equivalente ao que seria 
+produzido caso a string fosse processada pelo compilador lyra no 
+contexto dentro do código lyra onde o atributo está sendo computado.
+
+Essa função é utilizada ao definir atributos que definem reescritas 
+de açúcares sintáticos, como a maioria dos [operadores](#operadores)
+
 ## Valores e Objetos
 
 Em lyra todo valor é um *objeto*, não existindo tipos primitivos. 
@@ -125,20 +228,21 @@ de um objeto é o apenas o tipo mais especializada capaz de classificar o
 *objeto*.
 
 ### Tipo estático
-> TODO definir tipo estático, lembrar eliminação de operadores
+> TODO definir tipo estático, lembrar eliminação de operadores.
 
-Sintaxe                                      |  Atributo Semântico type
----------------------------------------------|--------------------------
-`factor -> NUMBER`                           | `factor.type = Number`
-`factor -> STRING`                           | `factor.type = String`
-`factor -> NULL`                             | `factor.type = Object`
-`factor -> lvalue`                           | `TODO`
-`factor -> aloc_expr`                        | `factor.type = aloc_expr.type`
-`factor -> BOOLEAN_VALUE`                    | `factor.type = Bool`
-`aloc_expr -> 'new' IDENT '(' args ')'       | `aloc_expr.type = lookup(IDENT(0)).type`
-`aloc_expr -> 'new' IDENT ( '[' expr ']' )+  | `aloc_expr.type = lookup(IDENT(0)).type`
-`callOp -> IDENT . IDENT ('(' args ')')?`    | callOp.type = lookup(IDENT(1)).returnType`
-`expr -> IDENT '=' expr`                     | `expr.type = lookup(IDENT(0)).type` 
+Sintaxe                                       |  Atributo Semântico type
+----------------------------------------------|--------------------------
+`factor -> NUMBER`                            | `factor.type = Number`
+`factor -> STRING`                            | `factor.type = String`
+`factor -> NULL`                              | `factor.type = Object`
+`factor -> lvalue`                            | `TODO`
+`factor -> aloc_expr`                         | `factor.type = aloc_expr.type`
+`factor -> BOOLEAN_VALUE`                     | `factor.type = Bool`
+`aloc_expr -> 'new' IDENT '(' args ')'`        | `aloc_expr.type = lookup(IDENT(0)).type`
+`aloc_expr -> 'new' IDENT ( '[' expr ']' )+`  | `aloc_expr.type = lookup(IDENT(0)).type`
+`callOp -> IDENT . IDENT ('(' args ')')?`     | `callOp.type = lookup(IDENT(1)).returnType`
+`expr -> IDENT '=' expr`                      | `expr.type = lookup(IDENT(0)).type` 
+[varDecl](#declaração-de-variável)`-> type varDeclUnit (',' varDeclUnit)* ('=' expr (',' expr)* )?;` | Para todo `x`: `lookup(varDeclUnit(x).IDENT(0)).type = lookup(type.IDENT(0))`
 
 ### Referências
 Lyra não permite que objetos sejam acessados direta e explícitamente, ao invés 
@@ -777,6 +881,103 @@ são:
 > use métodos normais.
 
 ## Statements
+
+Statements servem para especificar que ações devem ser realizadas por um 
+programa lyra, e diferentemente de expressões, não produzem valores. Uma 
+expressão no entanto pode ser usada como statement, nesse caso o valor 
+produzido pela expressão é ignorado, mas os efeitos colaterais como a 
+atribuição de uma nova referência à uma variável permanecem.
+
+Statements também delimitam o tempo de vida de variáveis anônimas criadas 
+por expressões que estão contidas dentro do statement, veja 
+[Tempo de vida de variáveis anônimas](#tempo-de-vida-de-referências-anônimas).
+
+Sintaxe:
+```
+statement ->  varDecl ';'
+          |   returnstat ';'
+          |   superstat  ';'
+          |   ifstat
+          |   forstat
+          |   whilestat
+          |   forever
+          |   switchstat
+          |   scopestat
+          |   expr ';'
+          |   'break' ';'
+          |   'continue' ';'
+          |   ';' ;
+```
+
+### Statement Expressão
+Sintaxe: `statement -> expr ';'`
+
+Computa uma expressão e ignora o resultado. Apenas efeitos colaterais da 
+expressão, como alterações em objetos, alterações de referências 
+nomeadas permancem.
+
+### nop
+Sintaxe: `statement -> ';'`
+
+Não produz nenhum efeito colateral, nem mesmo um pequeno atraso da execução.
+Esse statemen é inútil.
+
+### Statement de Escopo
+Sintaxe: `scopestat -> '{' statement+ '}'`
+
+Define um escopo anônimo. Pode ser usado para delimitação do escopo de 
+variáveis sem a necessidade de criar um método ou um  
+`if (true) { /* ...*/ }`.
+
+### Declaração de variável
+Sintaxe: 
+```
+varDecl     -> type varDeclUnit (',' varDeclUnit)* ('=' expr (',' expr)* )?;
+type        -> IDENT;
+varDeclUnit -> IDENT ('[]')*
+```
+
+Define uma ou mais [Variáveis](#variáveis), todas com o 
+[tipo estático](#tipo-estático) `type`. As variáveis poderão ser usadas a 
+partir do próximo [statement](#statements) até o final do escopo onde foram 
+declaradas. Veja 
+[Tempo de vida de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)
+
+Se a incialização (após o `'='`) for omitida, todas as variáveis iniciarão 
+referenciando o objeto [null](#null). Se a inicialização for fornecida, devem 
+ser fornecidas tantas expressões quanto variáveis que foram declaradas. Todas 
+as expressões na lista de inicialização devem possuir como 
+[tipo estático](#tipo-estático) algum tipo [convertível](#convertible) à 
+`type`:
+
+```
+varDecl.assert_initializer_type = forall(x)(
+    convertible(expr(x).type, 
+                lookup(type(0).IDENT(0))
+    )
+)
+```
+
+Caso além de `convertible(expr(x).type, lookup(type.IDENT(0))`, para algum 
+`x`, a expressão semântica `is_a(expr(x).type, lookup(type.IDENT(0)))` seja 
+verdadeira, a referência resultante de `expr(x)` é copiada para a variável 
+identificada por `varDeclUnit(x).IDENT(0)`.
+
+Se a expressão `is_a` mencionada anteriormente não for verdadeira, então 
+o objeto resultante de `expr(x)` será usado na criação de um objeto do 
+tipo `lookup(type.IDENT(0))` de acordo com o caminho identificado por 
+[convertible](#convertible).
+
+### Statement super
+### if
+### for
+### while
+### forever
+### switch
+### break
+### continue
+
+
 
 ## Classes e Interfaces
 > TODO
