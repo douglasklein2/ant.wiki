@@ -9,6 +9,8 @@
     - [ifexists](#ifexists)
     - [convertible](#convertible)
     - [is_a](#is_a)
+    - [lyra](#lyra)
+    - [resolve_overload](#resolve_overload)
 - [Valores e Objetos](#valores-e-objetos)
   - [Tipo dinâmico](#tipo-dinâmico)
   - [Tipo estático](#tipo-estático)
@@ -199,6 +201,67 @@ contexto dentro do código lyra onde o atributo está sendo computado.
 
 Essa função é utilizada ao definir atributos que definem reescritas 
 de açúcares sintáticos, como a maioria dos [operadores](#operadores)
+
+#### resolve_overload
+```
+resolve_overload(c, m, a...)
+```
+Dados:
+- o símbolo de uma [classe](#classes) ou [interface](#interfaces) `c`,
+- a string do nome do método de `c` ou o símbolo representando esse método `m`
+- Uma lista `a...` de símbolos representando os tipos estáticos dos argumentos
+  do método.
+  
+Retorna o símbolo de um método declarado em `c` de nome `m`, que deve ser 
+chamado para os argumentos dos tipos `a...`. Em outras palavras, essa função 
+realiza a resolução de overloading.
+
+Caso não exista um método que satisfaça esses requisitos, a função retorna 
+`null`.
+
+Overloading de métodos é resolvido de acordo com o seguinte algoritmo:
+
+- Construa o conjunto `C1` de métodos estáticamente acessíveis da classe 
+  `c` (são métodos deinidas na classe `c`, em seus [pais](#herança) diretos 
+  ou indiretos, ou em [interfaces](#Interfaces) implementadas pela classe);
+- Construa `C2` removendo símbolos que sejam overrides de outros métoods, 
+  matenha apenas os símbolos definidos nos tipos mais genéricos.
+- Construa `C3` mantendo apenas os métodos de `C2` que possuem tantos 
+  parâmetros quanto o tamnho da lista `a...`
+- Existe algum método `m` em  `C3` tal que para todo parâmetro `p[i]` de 
+  `m`, `is_a(a[i], p[i]) == true`?
+  - Se existir, retorne o símbolo desse método.
+  - Caso não exista tal match exato, execute a função `choose(C3, a...)`
+  
+```c
+choose(set, a...) {
+    //try is_a relationship for first argument
+    subset = {};
+    foreach(candidate in set) {
+        if (is_a(a[0] candidate.arguments[0])) 
+            subset.insert(candidate);
+    }
+    if (len(a) == 1) { //recursion base-case
+        x = len(subset) == 1 ? subset[0] : null;
+    } else { //recurse
+        x = choose(subset, a.slice(1, len(a)));
+    }
+    if (x != null) //return if we have a result
+        return x;
+    
+    //failed, try converting first argument
+    subset = {};
+    foreach(candidate in set) {
+        if (convertible(a[0], candidate.arguments[0]))
+            subset.insert(candidate);
+    }
+    if (len(a) == 1) {//recursion base-case
+        return len(subset) == 1 ? subset[0] : null;
+    }
+    //recurse
+    return choose(subset, a.slice(1, len(a)));
+}
+```
 
 ## Valores e Objetos
 
@@ -1108,10 +1171,43 @@ foreverstat.as_for = lyra('for ;; {' + statement + '}')
 ```
 
 ### switch
+Sintaxe: 
+```
+switchstat -> 'switch' IDENT '{' casedecl+ '}'
+casedecl   -> 'case' expr ':' statement+
+           |  'case' 'default' ':' statement+
+```
 
+Dada uma [variável](#variáveis) ou [field](#field) acessível no escopo onde 
+o `switch` está inserido, executa um bloco de código de acordo com o objeto 
+referenciado pela [variável](#variáveis) ou [field](#field).
+
+Cada `case` contém uma expressão cujo [tipo estático](#tipo-estático) deve 
+ser comparável comparável com o tipo da referẽncia nomeada usada no switch:
+
+```
+switchstat.case_type = lookup(IDENT(0)).type
+casedecl.case_type = switchstat.case_type
+
+//casedecl[0] -> 'case' expr ':' statement+
+casedecl[0].assert_type =
+    resolve_overload(casedecl.case_type, '__equals', expr.type) != null
+```
+
+Cada `case expr` é avaliado de acordo com a ordem em que foram declarados. 
+Quando é encontrado um case onde sua 
+`switchstat.IDENT(0) == casedecl.expr(0)` resulta em  `true`, todos os 
+statements associados à esse `case` são executados.
+
+Caso nenhum dos `case`s com expressões tenha expressões que sejam iguais ao 
+valor da [referência nomeada](#referência-nomeada) usada no switch, os 
+statements relacionados com o `case default`, se presente, serão executados.
+
+Cada `case` define um escopo próprio, que engloba todos os statements do 
+`case`.
 
 ### break
-
+Sintaxe: `'break' ';'`
 
 ### continue
 
