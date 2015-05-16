@@ -951,7 +951,7 @@ as expressões na lista de inicialização devem possuir como
 `type`:
 
 ```
-varDecl.assert_initializer_type = forall(x)(
+varDecl.assert_initializer_type = forall(x,
     convertible(expr(x).type, 
                 lookup(type(0).IDENT(0))
     )
