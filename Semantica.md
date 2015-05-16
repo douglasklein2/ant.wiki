@@ -1207,14 +1207,52 @@ Cada `case` define um escopo próprio, que engloba todos os statements do
 `case`.
 
 ### break
-Sintaxe: `'break' ';'`
+Sintaxe: `statement -> 'break' ';'`
+
+Pode ser usado apenas dentro de um [for](#for), [while](#while) ou 
+[forever](#forever). Interrompe a iteração atual, causando destruição 
+do escopo da iteração executa a expressão pós iteração (apenas 
+disponível no [for](#for)) e termina a execução da estrutura de loop, 
+destruindo o escopo da própria estrutura.
+
+Só se aplica à estrutura de loop à qual esse statemente é 
+sintáticamente um filho direto.
 
 ### continue
+Sintaxe: `statement -> 'continue' ';'`
 
+Pode ser usado apenas dentro de um [for](#for), [while](#while) ou 
+[forever](#forever). Interrompe a iteração atual, causando destruição 
+do escopo da iteração e retorno do controle para a lógica da estrutura 
+de controle que realiza operações após cada iteração e decide se uma 
+nova iteração deve ser realizada.
+
+Só se aplica à estrutura de loop à qual esse statemente é 
+sintáticamente um filho direto.
 
 ### return
+Sintaxe: `statement -> 'return' expr? ';'`
 
+Interrompe a execução do método onde está inserido e ocasiona o seu retorno.
+Se o método retorna void, `expr(0)` deve ser omitida, se o método retornar 
+algo, então o [tipo estático](#tipo-estático) de `expr(0)` deve ser 
+convertível ao tipo estático do retorno do método:
 
+```
+//method_type é um atributo herdado de methodDecl
+returnstat.assert_type = is_a(returnstat.method_type, void)
+    ? ifexists(expr(0), false, true)
+    : convertible(expr(0).type, returnstat.method_type),
+);
+```
+
+`return` pode aparecer em qualquer sub-escopo do método, não importanto a 
+profundidade do aninhamento. Antes do retorno efetivo do método, todos os 
+escopos que envolvem o escopo onde o return foi emitido são destruídos na 
+ordem do mais aninhado para o menos aninhado até que por fim o escopo do 
+próprio método será destruído e a referência possívelmente fornecida 
+através de `expr(0)` será entregue à expressão que realizou a chamada 
+do método.
 
 ## Classes e Interfaces
 > TODO
