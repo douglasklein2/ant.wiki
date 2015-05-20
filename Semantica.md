@@ -855,13 +855,12 @@ lexicograficamente **depois** da `String` representada por `rhs`.
 - Método de `T`: `def infix __is(rhs: Class) : Bool`
   - Proibido sobrescrever
 - Tipos built-in aplicáveis: Descendentes de [Object](#object)
-- Sintaxe: `expr -> expr is IDENT`
-- Atributos: `expr.mexpr = lyra(expr(0)  + ".__is(" + expr(1) + ")");`
+- Sintaxe: `expr -> expr is expr`
+- Atributos: `expr.mexpr = lyra(expr(0)  + "__is(" + expr(1) + ")");`
 
 ##### Semântica 
-Retorna true se, e somente se, o objeto para o qual o método `__is` é invocado
-é uma instância direta ou indireta da classe representada pelo objeto `Class` 
-referenciado por `rhs`.
+Retorna true se, e somente se, as referências resultantes de expr(0) e expr(1)
+produzem referências ao mesmo objeto.
 
 
 
@@ -1326,25 +1325,6 @@ Instância de Bool om o valor `false`
 
 ### String
 > TODO
-
-### Class
-A [classe](#classes) Class serve para que classes possam ser tratadas 
-como valores. Na versão atual da linguagem, instâncias de `Class` são 
-apenas usadas com o operador [is](#is).
-
-O mesmo identificador que identifica o tipo, se utilizado em um contexto 
-onde é esperada uma referência nomeada, como em uma expressão, irá se 
-referir à uma referência implicitamente criada para se referir à instância 
-de `Class` também implicitamente criada pela definição de uma classe. A 
-referência implícita é criada no mesmo escopo onde a classe foi definida, 
-e pode ser obscurecida por definições de variáveis e argumentos com o 
-mesmo nome em escopos filhos.
-
-```ruby
-class Class {
-    /* empty */
-}
-```
 
 ### Entrada/Saída
 
