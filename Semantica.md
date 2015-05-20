@@ -20,11 +20,11 @@
       - [Tempo de vida de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos)
       - [Tempo de vida de Fields](#tempo-de-vida-de-fields)
     - [Passagem de argumentos em métodos](#passagem-de-argumentos-em-métodos)  
-  - [Variáveis](#variáveis) *
-  - [Literais](#literais) *
+  - [Variáveis](#variáveis) 
+  - [Literais](#literais) 
 - [Expressões](#expressões)
   - [Expressões elementares](#expressões-elementares)
-  - [Chamadas de método](#chamadas-de-método) *
+  - [Chamadas de método e acesso a fields](#chamadas-de-método-e-acesso-a-fields) 
   - [Operadores](#operadores)
     - [Incremento-Decremento pós-fixado](#incremento-decremento-pós-fixado)
     - [Negação](#negação)  
@@ -493,21 +493,36 @@ são definidos como imutáveis, seus métodos e operadores nunca alteram os
 objetos envolvidos, mas  sim produzem novos objetos.
 
 ### Variáveis
-> TODO
+Variáveis são um dos dois tipos de 
+[referências nomeadas](#referências-nomeadas) e são definidas pelo statement
+de [declaração de variável](#declaração-de-variável). As variáveis são 
+identificadas pelo seu nome e podem ser acessadas a partir do próximo 
+statemet depois de sua declaração até o final do escopo. Veja 
+[Tempo de vida de Variáveis e Argumentos](#tempo-de-vida-de-variáveis-e-argumentos).
 
 ### Literais
+Literais são um tipo de [expressões elementares](#expressões-elementares)
+que representam implicitamente a criação de um objeto que contenha o 
+valor representado pelo objeto. O resultado da avaliação da 
+(sub-)expressão composta de um literal é uma 
+[referência anônima](#referência-anônima) à um objeto possívelmente 
+recém-criado que representa o valor representado pelo literal.
 
 #### Literais numéricos
 - Sintaxe: `NUMBER -> ([0-9] | [1-9][0-9]*)( '.' [0-9]+ )? ;`
-- Atributos semânticos: `NUMBER.type = Number`
+- Atributos semânticos: `NUMBER.type = indexOf(NUMBER(0).text, '.') >= 0 ? Number : Int`
 
-> TODO
+Produz uma instância de Number que representa o valor decimal 
+especificado pelo texto do literal. Se o texto do literal não 
+incluir o símbolo '.', uma instância de Int é produzida.
 
 #### Literais String
 - Sintaxe: `STRING -> '"' ( '\\"' | . )*? '"' ;`
 - Atributos semânticos: `STRING.type = String`
 
-> TODO
+Produz uma instância de string cujo conteúdo é o texto `STRING.text`. 
+Backslashes Dentro do texto da string, um `"` pode ser inserido 
+escapando o caractere com um único `\`.
 
 ## Expressões
 
@@ -528,8 +543,43 @@ referência à esse mesmo objeto.
   causará a criação de um objeto conforme definido pelo literal. O resultado 
   de uma expressão literal é uma referência à esse objeto criado.
 
-### Chamadas de método
-> TODO
+### Chamadas de método e acesso a fields
+- Sintaxe: `factor -> factor '.' IDENT ( '(' args ') )?  # memberFactor`
+- Atributos semânticos: 
+```
+factor.type = lookup(factor(0).type).hasField(IDENT(0).text) 
+        ? lookup(factor(0).type).lookup(IDENT(0).text).type
+        : resolve_overload(factor(0).type, 
+            IDENT(0).text, 
+            map(x in args, x.type)
+        ).returnType
+    )
+```
+
+Como chamadas de métodos sem argumentos podem omitir seus parênteses, 
+sintáticamente a distinção entre acesso à fields e chamada de métodos 
+é ambígua. Essa ambiguidade é resolvida semânticamente verificando o 
+tipo a entidade mencionada.
+
+No caso de chamadas de método, a expressão avalia para a chamada do 
+método. O tipo estático da expressão é o tipo estático do retorno do 
+método, e a referência retornada é uma referência anônima ao objeto 
+produzido pelo método. Veja [Passagem de argumentos em métodos](#passagem-de-argumentos-em-métodos)
+para uma discussão de como os argumentos são fornecidos à invocaçaõ do 
+método. 
+
+No caso de acesso à fields, o tipo estático da expressão, será o tipo 
+estático do field, e o acesso ao field é um acesso à uam 
+[referência nomeada](#referência-nomeada). Acesso de leitura ao field 
+produz uma cópia da referência nomeada na forma de uma 
+[referência anônima](#referência-anônima). Acesso de escrita (lado 
+esquerdo de uma expressão de atribuição) produz acesso direto à referência 
+nomeada, permtindo alteração direta do field:
+
+```
+table.height = 2 * table.height;
+//table.height dobrada
+```
 
 ### Operadores
 Lyra fornece todos os operadores aritméticos comuns, operadores de 
