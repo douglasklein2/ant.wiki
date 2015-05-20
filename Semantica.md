@@ -589,7 +589,7 @@ da linguagem:
 
 nr | precedência (decrescente)                                                       | Associatividade
 ---|---------------------------------------------------------------------------------|----------------
- 0 | ., (), []                                                                       | Direita
+ 0 | [.](#chamadas-de-método-e-acesso-a-fields), [()](#chamadas-de-método-e-acesso-a-fields), [[]](#subscript)                                                                       | Esquerda
  1 | [++, --](#incremento-decremento-pós-fixado) (unários pós-fixados)               | Esquerda
  2 | [!](#negação), [+](#positividade), [-](#negatividade) (op. unários pré-fixados) | Direita
  3 | [*](#multiplicação), [/](#divisão), [%](#módulo)                                | Esquerda
@@ -634,6 +634,44 @@ operadores se aplicam.
 
 Tipos definidos pelo usuário podem sobrescrever esses métodos e implementar 
 semânticas não necessariamente alinhadas com a descrita nessa especificação.
+
+#### Subscript
+- Métodos de T:
+  - Acesso: `def infix __at(I) : E`
+  - Modificação (quando usado à direita de '='): `def infix __set(I, E)`
+- Sintaxe: `factor -> factor '[' expr ']'`
+- Atributos:
+```ruby
+factor.mexpr = lyra(factor(0) + ".__at(" + expr(0) + ")")
+```
+- Caso especial quando usada `expr(0)` expande para `factor '[' expr ']'` em
+  `expr -> <assoc=right> expr '=' expr`:
+```ruby
+//Regra:
+expr -> <assoc=right> expr(0) '=' expr(1)
+
+//Derivação (parcial)
+expr => expr(0) '=' expr(1)
+expr(0) => unaryexpr(0)
+unaryexpr(0) => factor(0)
+factor(0) => factor(0) '[' expr(0) ']'
+
+//Atributo mexpr
+expr.mexpr = lyra(
+    expr(0).unaryexpr(0).factor(0).factor(0)  +
+    ".__set(" + 
+        expr(0).unaryexpr(0).factor(0).expr(0) + "," +
+        expr(1) + 
+    ")"
+)
+```
+
+##### Semântica para arrays
+
+Quanda aplicada à [arrays built-in](#declaração-de-variável), o uso do operador é 
+reescrito para `__at` ou `__set` (de acordo com o contexto), sendo que:
+- O tipo `I` deve ser `Int`
+- O tipo `E` deve ser o tipo de elemento do array.
  
 #### Incremento-Decremento pós-fixado
 - Métodos de `T`:
@@ -642,18 +680,18 @@ semânticas não necessariamente alinhadas com a descrita nessa especificação.
 - Tipos built-in aplicáveis:
   - [Number](#number)
 - Sintaxe:
-  - `unaryExpr2 -> factor (++ | --)`
+  - `unaryexpr -> factor (++ | --)`
 - Atributos: 
 ```ruby
-unaryExpr2 -> factor ++ ;
-unaryExpr2.mexpr = factor(0).name == null 
-    ? lyra(factor(0) + ".__inc()") 
-    : lyra(factor(0).name + "=" + factor(0).name + ".__inc()");
+unaryexpr -> unaryexpr ++ ;
+unaryexpr.mexpr = factor(0).name == null 
+    ? lyra(unaryexpr(0) + ".__inc()") 
+    : lyra(unaryexpr(0).name + "=" + unaryexpr(0).name + ".__inc()");
 
-unaryExpr2 -> factor -- ;
-unaryExpr2.mexpr = factor(0).name == null 
-    ? lyra(factor(0) + ".__dec()") 
-    : lyra(factor(0).name + "=" + factor(0).name + ".__dec()");
+unaryexpr -> unaryexpr -- ;
+unaryexpr.mexpr = unaryexpr(0).name == null 
+    ? lyra(unaryexpr(0) + ".__dec()") 
+    : lyra(unaryexpr(0).name + "=" + unaryexpr(0).name + ".__dec()");
 ```
 
 ##### Semântica
@@ -695,8 +733,8 @@ programador a cometer um acidente grave.
   - [Bool](#bool)
   - [Number](#number)
 - Sintaxe:
-  - `unaryExpr -> ! unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__not");`
+  - `unaryexpr -> ! unaryexpr`
+- Atributos: `unaryexpr.mexpr = lyra(unaryexpr(0) + ".__not");`
 
 ##### Semântica
 Negação lógica para [Bool](#bool), ou teste de igualdade com zero para 
@@ -722,8 +760,8 @@ class Number {
 #### Positividade
 - Método de `T`: `def infix __positive : T`
 - Tipos built-in aplicáveis: [Number](#number)
-- Sintaxe: `unaryExpr -> + unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__positive");`
+- Sintaxe: `unaryexpr -> + unaryexpr`
+- Atributos: `unaryexpr.mexpr = lyra(unaryexpr(0) + ".__positive");`
 
 ##### Semântica
 Multiplica o número por (+1), sendo a operação complementar ao 
@@ -743,8 +781,8 @@ class Number {
 #### Negatividade
 - Método de `T`: `def infix __negative : T`
 - Tipos built-in aplicáveis: [Number](#number)
-- Sintaxe: `unaryExpr -> - unaryExpr2`
-- Atributos: `unaryExpr.mexpr = lyra(unaryExpr2(0) + ".__negative");`
+- Sintaxe: `unaryexpr -> - unaryexpr`
+- Atributos: `unaryexpr.mexpr = lyra(unaryexpr(0) + ".__negative");`
 
 ##### Semântica
 Multiplica o número por (-1), efetivamente invertendo o sinal do número. 
