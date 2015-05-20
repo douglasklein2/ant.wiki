@@ -1316,8 +1316,26 @@ próprio método será destruído e a referência possivelmente fornecida
 através de `expr(0)` será entregue à expressão que realizou a chamada 
 do método.
 
-## Classes e Interfaces
+## Interfaces
 > TODO
+
+## Classes
+Sintaxe: 
+```
+('final'|'abstract')? 'class' IDENT ('extends' IDENT)? ('implements' IDENT)? '{' class_body '}' ';'
+```
+
+Uma classe define um tipo com o valor de IDENT(0) e cria um escopo. Métodos e fields declarados dentro das chaves pertencem ao escopo da classe.
+
+Não existem modificadores de acesso para classes, pois não são utilizados pacotes. Também não se permitem classes aninhadas.
+
+Existem dois modificadores de classe: `final` e `abstract`, que são mutalmente exclusivos:
+- `final` impede que a classe seja extendida;
+- `abstract` impede que a classe seja instanciada.
+
+Uma classe pode extender outra classe, e apenas uma. Isso significa que todos os métodos e fields da classe IDENT(1) que tenham modificadores `public` ou `protected` serão visíveis pela classe IDENT(0).
+
+Uma classe pode implementar uma interface, isto é, implementar os métodos declarados por ela. Se a classe for declarada como `abstract` ela não precisa implementar todos os métodos da interface, pois ela pode delegar a implementação dos métodos para sua(s) subclasse(s).
 
 ### Métodos
 > TODO
@@ -1377,5 +1395,4 @@ Instância de Bool om o valor `false`
 > TODO
 
 ### Entrada/Saída
-
 
