@@ -26,6 +26,7 @@
   - [Expressões elementares](#expressões-elementares)
   - [Chamadas de método e acesso a fields](#chamadas-de-método-e-acesso-a-fields) 
   - [Operadores](#operadores)
+    - [Subscript](#subscript)
     - [Incremento-Decremento pós-fixado](#incremento-decremento-pós-fixado)
     - [Negação](#negação)  
     - [Positividade](#positividade)
