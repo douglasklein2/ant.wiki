@@ -60,7 +60,7 @@
   - [break](#break)
   - [continue](#continue)
   - [return](#return)
-- [Classes](#classes-e-interfaces) *
+- [Classes](#classes) *
   - [Métodos](#métodos) *
   - [Fields](#fields) *
   - [Visibilidade](#visibilidade) *
@@ -69,12 +69,12 @@
 - [Símbolos predefinidos](#símbolos-pré-definidos) ~
   - [Object](#object)
   - [null](#null)
+  - [void](#void)
   - [Number](#number)
   - [Bool](#bool)
     - [true](#true)
     - [false](#false)
   - [String](#string)
-  - [Class](#class)
 - [Entrada/Saída](#entrada-saída)
 
 
@@ -1395,8 +1395,8 @@ Uma classe pode implementar uma interface, isto é, implementar os métodos decl
 > TODO
 
 ### Object
-Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe sem 
-nenhum pai herda de Object.
+Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe herda 
+de `Object`.
 
 ```ruby
 class Object {
@@ -1412,17 +1412,133 @@ class Object {
 }
 ```
 
-### Null
+### null
 Instância de object cujo membro `__id` é zero. Essa instância não repeita as 
 regras de tipagem podendo simultaneamente assumir o papel de qualquer 
 tipo da linguagem.
 
+- Proíbido derivar dessa classe
+
+### void
+Tipo que deriva de Object e é usado para representar ausência de qualquer 
+valor. 
+
+- Proíbido derivar dessa classe
+- Proíbido instânciar
+  - Apenas o compilador implicitamente produz instâncias no retorno de 
+    métodos void)
+
+```ruby
+class void {
+}
+```
 
 ### Number
-> TODO
+Um `Number` representa um elemento do conjunto matemático dos números reais. 
+Internamente, um Number é representado como um número **IEEE 754 duplo** 
+(64 bits, sendo 52 bits de mantissa).
+
+Há uma subclasse `Int` que representa os valores como complemento de 2 em 
+64 bits, use essa subclasse se desejar evitar problemas de precisão ao 
+trabalhar com Number.
+
+> Para os métodos listados abaixo com implementação, considere o código 
+> apenas como uma dica: A verdadeira implementação de Number é injetada 
+> pelo compilador.
+
+Sinopse:
+```ruby
+class Number {
+    def infix __inc : Number { return __added(1); }
+    def infix __dec : Number { return __subtracted(1); }
+    def infix __not : Number { return __equals(0); }
+    def infix __positive : Number {return new Number(this); }
+    def infix __negative : Number {return __multiplied(-1); }
+    def infix __multiplied(rhs : Number) : Number { /*...*/ }
+    def infix __divided(rhs : Number)    : Number { /*...*/ }
+    def infix __remainder(rhs : Int)     : Number { /*...*/ }
+    def infix __added(rhs : Number)      : Number { /*...*/ }
+    def infix __subtracted(rhs : Number) : Number { /*...*/ }
+    def infix __less(rhs : Number)           : Bool { /*...*/ }
+    def infix __lessorequal(rhs : Number)    : Bool { /*...*/ }
+    def infix __equals(rhs : Number)         : Bool { /*...*/ }
+    def infix __notequals(rhs : Number)      : Bool { /*...*/ }
+    def infix __greaterorequal(rhs : Number) : Bool { /*...*/ }
+    def infix __greater(rhs : Number)        : Bool { /*...*/ }
+}
+```
+
+#### Int
+Um `Int` é um subtipo de Number que garantidamente é inteiro. Operações 
+aritméticas envolvendo apenas `Int`s produzem um `Int` como resultado, 
+mas ao envolve um `Int` com um objeto cujo [tipo estático](#tipo-estático)
+seja Number, o resultado da expressão não será uma instância de `Int`, 
+mas de `Number`. 
+
+Internamente um `Int` representa seus valores utilizando complemento de dois 
+em 64 bits.
+
+> Cuidado: ao envolver uma instância de `Int` com um objeto de tipo estático 
+> `Number`, a representação interna do `Int` será convertida para IEEE 754 
+> 64 bits durante a operação.
+
+Assim como `Number`, `Int` é imutável.
+
+> Para os métodos listados abaixo com implementação, considere o código 
+> apenas como uma dica: A verdadeira implementação de Int é injetada 
+> pelo compilador.
+
+Sinopse:
+```ruby
+class Int extends Number {
+    def infix __inc : Int { return __added(1); }
+    def infix __dec : Int { return __subtracted(1); }
+    def infix __not : Int { return __equals(0); }
+    def infix __positive : Int {return new Number(this); }
+    def infix __negative : Int {return __multiplied(-1); }
+    def infix __multiplied(rhs : Number) : Int { /*...*/ }
+    def infix __divided(rhs : Number)    : Int { /*...*/ }
+    def infix __remainder(rhs : Int)     : Int { /*...*/ }
+    def infix __added(rhs : Number)      : Int { /*...*/ }
+    def infix __subtracted(rhs : Number) : Int { /*...*/ }
+}
+```
 
 ### Bool
-> TODO
+Um Bool pode assumir dois estados: `true` ou `false`. ambos expostos em lyra 
+como instâncias da classe `Bool`. Assim como `Number`, instâncias de `Bool`
+são imutáveis.
+
+> Para os métodos listados abaixo com implementação, considere o código 
+> apenas como uma dica: A verdadeira implementação de Int é injetada 
+> pelo compilador.
+
+```ruby
+class Bool {
+    def infix __not : Bool { return equals(false); }
+    def infix __equals    : Bool { /*...*/ }
+    def infix __notequals : Bool { /*...*/ }
+    
+    def infix __and : Bool { 
+        if (this == true) {
+            if (rhs == true) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    def infix __or  : Bool {
+        if (this == true) {
+            return true;
+        }
+        if (rhs == true) {
+            return true;
+        }
+        return false;
+    }
+}
+```
 
 #### true
 Instância de Bool com o valor `true`
