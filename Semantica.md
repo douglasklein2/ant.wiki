@@ -71,6 +71,7 @@
   - [null](#null)
   - [void](#void)
   - [Number](#number)
+  - [Int](#int)
   - [Bool](#bool)
     - [true](#true)
     - [false](#false)
@@ -1547,7 +1548,25 @@ Instância de Bool com o valor `true`
 Instância de Bool om o valor `false`
 
 ### String
-> TODO
+Representa uma sequencia de caracteres Unicode. Strings podem ser comparadas lexicográficamente e por igualdade de seus conteúdos.
+
+> Lyra não oferece mecanismos especiais para manipulação de caracteres, que 
+> são simplesmente `String`s de tamanho 1.
+
+```ruby
+class String {
+    def length : Int { /*...*/ }
+    def __at(idx : Int) : String { /*...*/ }
+    def __set(idx : Int, String char) { /*...*/ }
+    
+    def infix __less(rhs : String)           : Bool { /*...*/ }
+    def infix __lessorequal(rhs : String)    : Bool { /*...*/ }
+    def infix __equals(rhs : String)         : Bool { /*...*/ }
+    def infix __notequals(rhs : String)      : Bool { /*...*/ }
+    def infix __greaterorequal(rhs : String) : Bool { /*...*/ }
+    def infix __greater(rhs : String)        : Bool { /*...*/ }
+}
+```
 
 ### Entrada/Saída
 
