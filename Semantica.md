@@ -1402,6 +1402,8 @@ de `Object`.
 ```ruby
 class Object {
     public Number __id;
+    
+    def toString : String { /*...*/ }
 
     def infix __equals(rhs: Object): Bool { 
         return __id == rhs.__id;
@@ -1548,7 +1550,9 @@ Instância de Bool com o valor `true`
 Instância de Bool om o valor `false`
 
 ### String
-Representa uma sequencia de caracteres Unicode. Strings podem ser comparadas lexicográficamente e por igualdade de seus conteúdos.
+Representa uma sequencia de caracteres Unicode. Strings podem ser comparadas 
+lexicográficamente e por igualdade de seus conteúdos. Caracteres compondo a 
+string podem ser acessados e modificados usando a notação de array.
 
 > Lyra não oferece mecanismos especiais para manipulação de caracteres, que 
 > são simplesmente `String`s de tamanho 1.
@@ -1556,8 +1560,11 @@ Representa uma sequencia de caracteres Unicode. Strings podem ser comparadas lex
 ```ruby
 class String {
     def length : Int { /*...*/ }
-    def __at(idx : Int) : String { /*...*/ }
-    def __set(idx : Int, String char) { /*...*/ }
+    
+    def infix __at(idx : Int) : String { /*...*/ }
+    def infix __set(idx : Int, String char) { /*...*/ }
+    def at(idx : Int) : String      { return __at(idx); }
+    def set(idx : Int, String char) { __set(idx, char); }
     
     def infix __less(rhs : String)           : Bool { /*...*/ }
     def infix __lessorequal(rhs : String)    : Bool { /*...*/ }
@@ -1565,8 +1572,69 @@ class String {
     def infix __notequals(rhs : String)      : Bool { /*...*/ }
     def infix __greaterorequal(rhs : String) : Bool { /*...*/ }
     def infix __greater(rhs : String)        : Bool { /*...*/ }
+    
+    /* Attempts to construct an Int instance from the textual representation 
+     * of an integer.
+     *
+     * If text contains something that is not a number, or is not a integer 
+     * (a real number, for instance) the parse fails. Failure to interpret 
+     * text as an integer is signaled by returning null. 
+     */
+    def parseInt(text : String) : Int { /*...*/ }
+    
+    /* Attempts to construct an Number instance from its textual 
+     * representation.
+     *
+     * If text contains something that is not a number, the parse fails. 
+     * Failure to interpret  text as an integer is signaled by returning null.
+     */
+    def parseNumber(text : String) : Number { /*...*/ }
+    
+    /* Attempts to construct an Bool instance from its textual 
+     * representation.
+     *
+     * Strings "1", "true", "True", "TRUE", "on", "0", "false", "False", 
+     * "FALSE", "off" are parsed into their obvious Bool instance. Everything 
+     * else, including empty strings is considered invalid and the parse 
+     * fails by returning a null instance.
+     */
+    def parseBool(text : String) : Bool { /*...*/ }
 }
 ```
 
 ### Entrada/Saída
 
+#### Output
+Classe usada para escrever `Strings` em algum lugar, usualmente um arquivo.
+
+> Use a instância `out` fornecida pelo compilador para escrever na saída 
+> padrão (`fd` 1).
+
+```ruby
+class Output {
+    def open(filename : String) : Bool { /*...*/ }
+    def hasError : Bool { /*...*/ }
+    def write(str : String) { /* ... */ }
+    def write(obj : Object) { write(obj.toString); }
+}
+```
+
+##### out
+Instãncia de `Output` conectada à saída padrão (`fd` 1).
+
+#### Input
+Classe usada para ler dados de um stream ou arquivo.
+
+```ruby
+class Input {
+    def open(filename : String) : Bool { /*...*/ }
+    def hasError : Bool { /*...*/ }
+    
+    def peek : String { /*...*/ }
+    def read(count : Number) : String { /*...*/ }
+    def readLine() : String { /*...*/ }
+}
+```
+
+##### in
+Instância de `Input` conectada à entrada padrão (`fd` 0).
