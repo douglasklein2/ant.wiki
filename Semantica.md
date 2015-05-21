@@ -401,7 +401,7 @@ referências estão no mesmo statement, elas não podem referenciar umas às
 outras, mesmo as referências entre elas ocorra de maneira consistente com 
 a criação das referências.
 
-```ruby
+```scala
 def method(a1 : T1, a2 : T2) {
     //Referências acessíveis: [a1, a2]
     T3 v1, v2;
@@ -449,7 +449,7 @@ variáveis declaradas nesse escopo são destruídas na ordem inversa em que
 foram declaradas. A destruição das variáveis inicia apenas após o fim da 
 execução do último statement.
 
-```ruby
+```scala
 def f() {
     T1 v1;
     //Referências acessíveis: [v1]
@@ -476,7 +476,7 @@ visíveis após o retorno, já alterações na [referência](#referência), não
 
 Exemplo:
 
-```ruby
+```scala
 class A {
     def square(x : Int) : Int { 
         x = x * x; //alteração na referência
@@ -643,12 +643,12 @@ semânticas não necessariamente alinhadas com a descrita nessa especificação.
   - Modificação (quando usado à direita de '='): `def infix __set(I, E)`
 - Sintaxe: `factor -> factor '[' expr ']'`
 - Atributos:
-```ruby
+```scala
 factor.mexpr = lyra(factor(0) + ".__at(" + expr(0) + ")")
 ```
 - Caso especial quando usada `expr(0)` expande para `factor '[' expr ']'` em
   `expr -> <assoc=right> expr '=' expr`:
-```ruby
+```scala
 //Regra:
 expr -> <assoc=right> expr(0) '=' expr(1)
 
@@ -684,7 +684,7 @@ reescrito para `__at` ou `__set` (de acordo com o contexto), sendo que:
 - Sintaxe:
   - `unaryexpr -> factor (++ | --)`
 - Atributos: 
-```ruby
+```scala
 unaryexpr -> unaryexpr ++ ;
 unaryexpr.mexpr = factor(0).name == null 
     ? lyra(unaryexpr(0) + ".__inc()") 
@@ -705,7 +705,7 @@ representado é o valor do objeto original, decrescido de uma unidade.
 
 Esses operadores são um caso especial e o compilador os trata como 
 equivalentes ao seguinte código:
-```ruby
+```scala
 x = x.__inc(); //equivalente a x++
 x = x.__dec(); //equivalente a x--;
 ```
@@ -742,7 +742,7 @@ programador a cometer um acidente grave.
 Negação lógica para [Bool](#bool), ou teste de igualdade com zero para 
 [Number](#number).
 
-```ruby
+```scala
 class Bool {
     //...
     def infix __not : Bool {
@@ -770,7 +770,7 @@ Multiplica o número por (+1), sendo a operação complementar ao
 [- unário](#negatividade). Esse operador é inútil por padrão, uma classe de 
 usuário pode implementar uma semântica útil.
 
-```ruby
+```scala
 class Number {
     //...
     def infix __positive: Number {
@@ -791,7 +791,7 @@ Multiplica o número por (-1), efetivamente invertendo o sinal do número.
 Literais negativos não fazem menção a esse método, pois já são léxicamente 
 interpretados como números negativos.
 
-```ruby
+```scala
 class Number {
     //...
     def infix __negative : Number {
@@ -986,7 +986,7 @@ Equivalente a `!__equals(rhs)`, veja [Object](#object).
 - Atributos: `expr.mexpr = lyra(expr(0)  + ".and(" + expr(1) + ")");`
 
 ##### Semântica para Bool
-```ruby
+```scala
 class Bool {
     def infix and(rhs: Bool) : Bool {
         if (this == true) {
@@ -1008,7 +1008,7 @@ class Bool {
 
 
 ##### Semântica para Bool
-```ruby
+```scala
 class Bool {
     def infix or(rhs : Bool) : Bool {
         if (this == true) {
@@ -1399,7 +1399,7 @@ Uma classe pode implementar uma interface, isto é, implementar os métodos decl
 Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe herda 
 de `Object`.
 
-```ruby
+```scala
 class Object {
     public Number __id;
     
@@ -1431,7 +1431,7 @@ valor.
   - Apenas o compilador implicitamente produz instâncias no retorno de 
     métodos void)
 
-```ruby
+```scala
 class void {
 }
 ```
@@ -1450,7 +1450,7 @@ trabalhar com Number.
 > pelo compilador.
 
 Sinopse:
-```ruby
+```scala
 class Number {
     def infix __inc : Number { return __added(1); }
     def infix __dec : Number { return __subtracted(1); }
@@ -1492,7 +1492,7 @@ Assim como `Number`, `Int` é imutável.
 > pelo compilador.
 
 Sinopse:
-```ruby
+```scala
 class Int extends Number {
     def infix __inc : Int { return __added(1); }
     def infix __dec : Int { return __subtracted(1); }
@@ -1516,7 +1516,7 @@ são imutáveis.
 > apenas como uma dica: A verdadeira implementação de Int é injetada 
 > pelo compilador.
 
-```ruby
+```scala
 class Bool {
     def infix __not : Bool { return equals(false); }
     def infix __equals    : Bool { /*...*/ }
@@ -1557,7 +1557,7 @@ string podem ser acessados e modificados usando a notação de array.
 > Lyra não oferece mecanismos especiais para manipulação de caracteres, que 
 > são simplesmente `String`s de tamanho 1.
 
-```ruby
+```scala
 class String {
     def length : Int { /*...*/ }
     
@@ -1610,7 +1610,7 @@ Classe usada para escrever `Strings` em algum lugar, usualmente um arquivo.
 > Use a instância `out` fornecida pelo compilador para escrever na saída 
 > padrão (`fd` 1).
 
-```ruby
+```scala
 class Output {
     def open(filename : String) : Bool { /*...*/ }
     def hasError : Bool { /*...*/ }
@@ -1625,7 +1625,7 @@ Instãncia de `Output` conectada à saída padrão (`fd` 1).
 #### Input
 Classe usada para ler dados de um stream ou arquivo.
 
-```ruby
+```scala
 class Input {
     def open(filename : String) : Bool { /*...*/ }
     def hasError : Bool { /*...*/ }
