@@ -66,7 +66,7 @@
   - [Visibilidade](#visibilidade) *
 - [Herança](#herança) *
 - [Enums](#enums) *
-- [Símbolos predefinidos](#símbolos-pré-definidos) ~
+- [Símbolos predefinidos](#símbolos-pré-definidos)
   - [Object](#object)
   - [null](#null)
   - [void](#void)
@@ -77,6 +77,10 @@
     - [false](#false)
   - [String](#string)
 - [Entrada/Saída](#entrada-saída)
+  - [Output](#output)
+    - [out](#out)
+  - [Input](#input)
+    - [in](#in)
 
 
 ## Conceitos básicos
