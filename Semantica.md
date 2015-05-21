@@ -1404,7 +1404,7 @@ Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe herda
 de `Object`.
 
 ```scala
-class Object {
+abstract class Object {
     public Number __id;
     
     def toString : String { /*...*/ }
@@ -1424,8 +1424,6 @@ Instância de object cujo membro `__id` é zero. Essa instância não repeita as
 regras de tipagem podendo simultaneamente assumir o papel de qualquer 
 tipo da linguagem.
 
-- Proíbido derivar dessa classe
-
 ### void
 Tipo que deriva de Object e é usado para representar ausência de qualquer 
 valor. 
@@ -1436,7 +1434,7 @@ valor.
     métodos void)
 
 ```scala
-class void {
+final abstract class void {
 }
 ```
 
