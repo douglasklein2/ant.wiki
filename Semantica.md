@@ -1361,7 +1361,16 @@ através de `expr(0)` será entregue à expressão que realizou a chamada
 do método.
 
 ## Interfaces
-> TODO
+Sintaxe:
+```
+'interface' IDENT '{' method_decl_abstract+ '}' ';'
+
+method_decl_abstract : ('public'|'protected'|'private')? 'def' 'infix'? IDENT ('(' params ')')? (':' IDENT)? ';'
+```
+
+Interfaces apresentam um "esqueleto" de uma classe, contendo apenas declarações de métodos.
+
+Não é possível implementar métodos em interfaces.
 
 ## Classes
 Sintaxe: 
@@ -1369,32 +1378,73 @@ Sintaxe:
 ('final'|'abstract')? 'class' IDENT ('extends' IDENT)? ('implements' IDENT)? '{' class_body '}' ';'
 ```
 
-Uma classe define um tipo com o valor de IDENT(0) e cria um escopo. Métodos e fields declarados dentro das chaves pertencem ao escopo da classe.
+Uma classe define um tipo, cujo valor é IDENT(0), e cria um escopo para ela. Métodos e fields declarados dentro das chaves pertencem ao escopo da classe.
 
 Não existem modificadores de acesso para classes, pois não são utilizados pacotes. Também não se permitem classes aninhadas.
 
-Existem dois modificadores de classe: `final` e `abstract`, que são mutalmente exclusivos:
+Existem apenas dois modificadores de classe: `final` e `abstract`, que são mutalmente exclusivos:
 - `final` impede que a classe seja extendida;
-- `abstract` impede que a classe seja instanciada.
+- `abstract` impede que a classe seja instanciada. Se uma classe contém pelo menos um método com o modificador `abstract`, ela também deve ser `abstract`
 
 Uma classe pode extender outra classe, e apenas uma. Isso significa que todos os métodos e fields da classe IDENT(1) que tenham modificadores `public` ou `protected` serão visíveis pela classe IDENT(0).
 
-Uma classe pode implementar uma interface, isto é, implementar os métodos declarados por ela. Se a classe for declarada como `abstract` ela não precisa implementar todos os métodos da interface, pois ela pode delegar a implementação dos métodos para sua(s) subclasse(s).
+Classes podem implementar interfaces, isto é, implementar os métodos declarados por ela. Se a classe for declarada como `abstract` ela não precisa implementar todos os métodos da interface, pois ela pode delegar a implementação de métodos para sua(s) subclasse(s).
 
 ### Métodos
-> TODO
+Sintaxe:
+```
+('public'|'protected'|'private')? 'def' 'infix'? IDENT ('(' params ')')? (':' IDENT)? '{ method_body? '}' ';'
+```
+
+Métodos definem o comportamento de objetos, ou seja, manipulam dados e, eventualmente, geram resultados. Cada método tem seu próprio escopo, que permite apenas a declaração de variáveis locais.
+
+É possível perceber a declaração de um método pela presença da palavra-chave `def`. Ao se declarar um método, é necessário informar sua assinatura:
+- O identificador do método, IDENT(0);
+- A classe em que o método foi declarado;
+- A lista de parâmetros, sendo que a ordem e o tipo dos parâmentros são importantes.
+
+O tipo de retorno, como em outras linguagens, não influencia na assinatura do método. Quando omitido, o tipo é implicitamente definido como `Void`
+
+O modificador `infix` é um açúcar sintático que permite que métodos possam ser chamados de forma infixada, semelhante aos operadores e C++. Diz-se que é um açúcar sintático pois, durante a compilação, todos os métodos infixados são reescritos como métodos tradicionais. Segue um exemplo de declaração e utilização de um método infixado:
+```
+def infix __chama(b : B) { (...) };
+
+"a chama b" equivale, sintaticamente a "a.__chama(b)"
+```
+
+Os modificadores de visibilidade são discutidos na seção Visibilidade.
 
 ### Fields
-> TODO
+Sintaxe:
+```
+('public'|'protected'|'private')? IDENT IDENT ('=' exprlist )? (',' IDENT ('=' exprlist )?)* ';'
+```
+
+Fields são atributos pertencentes a uma classe, sendo, obrigatoriamente, declarados no escopo de uma classe.
+
+Conforme a sintaxe apresentada acima, IDENT(0) é o tipo do atributo, enquanto IDENT(k), k = 1,2,...,n são os identificadores dos atributos criados, e cada identificador pode ou não ser inicializado durante a declaração.
+
+Os modificadores de visibilidade são discutidos na seção seguinte.
 
 ### Visibilidade
-> TODO
+Apenas métodos e fields (atributos) permitem modificadores de visibilidade.
+Membros `public` são visíveis por qualquer classe, sem restrições de acesso;
+Membros `protected` somente são visíveis por subclasses;
+Membros `private` são visíveis apenas por métodos da classe que os declarou
 
 ## Herança
 > TODO
 
 ## Enums
-> TODO
+Sintaxe:
+```
+ENUM IDENT '{' (default_enum | named_enum) '} ;
+```
+Enumerações definem tipos com valores pré-determinados e enumeráveis.
+
+Os dois tipos possíveis de enumeração são:
+- Padrão, cujo valor de cada item é atribuído pelo compilador;
+- Nomeado, cujo valor é um String ou Number, definido pelo programador. Note que todos os itens de uma enumeração nomeada devem ter o mesmo tipo.
 
 ## Símbolos pré-definidos
 > TODO
