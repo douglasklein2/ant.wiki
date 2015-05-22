@@ -1407,9 +1407,9 @@ O tipo de retorno, como em outras linguagens, não influencia na assinatura do m
 
 O modificador `infix` é um açúcar sintático que permite que métodos possam ser chamados de forma infixada, semelhante aos operadores e C++. Diz-se que é um açúcar sintático pois, durante a compilação, todos os métodos infixados são reescritos como métodos tradicionais. Segue um exemplo de declaração e utilização de um método infixado:
 ```
-def infix __chama(b : B) { (...) };
+def infix chama(b : B) { (...) };
 
-"a chama b" equivale, sintaticamente a "a.__chama(b)"
+"a chama b" equivale, sintaticamente a "a.chama(b)"
 ```
 
 Os modificadores de visibilidade são discutidos na seção Visibilidade.
