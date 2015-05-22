@@ -1447,7 +1447,7 @@ Os dois tipos possíveis de enumeração são:
 - Nomeado, cujo valor é um String ou Number, definido pelo programador. Note que todos os itens de uma enumeração nomeada devem ter o mesmo tipo.
 
 ## Símbolos pré-definidos
-> TODO
+O escopo inicial de uma programa lyra não é vazio. Diversos símbolos são  pré-definidos pelo compilador e estão disponíveis para uso pelo programador. Algumas partes da linguagem como expressões com operadores são implementadas na forma de métodos pré-definidos.
 
 ### Object
 Classe raiz de toda hierarquia de objetos. Implicitamente, toda classe herda 
